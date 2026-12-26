@@ -50,3 +50,17 @@ node tools/shuohao-export/cli.mjs board work/shots.json --out work/board.json
 bash tools/shuohao-export/examples/banquet-twist/run_demo.sh /tmp/shuohao-demo
 ```
 
+
+## 按模型的单次生成上限分包（v0.3.0）
+
+例如目标设置是每次最多 8 秒、每切 2–5 秒：先生成项目清单，再校验和导出。时长是你填写的项目预算，不代表平台当前提供某一档位。
+
+```sh
+node videogen/cli.mjs plan 分镜.md --max-segment 8 --min-cut 2 --max-cut 5 --out work/shots.json
+node videogen/cli.mjs validate work/shots.json
+node tools/shuohao-export/cli.mjs export work/shots.json --protocol h3 --out work/h3
+```
+
+同一原始段里的连续镜头在超出单段上限前自动换包，保留顺序和镜头编号。预算和镜头时长以 0.01 秒为最小单位，清单保留该精度。单个镜头太长时不会替你切素材、缩短或静默丢弃；应修改分镜。H3 和 Seedance 导出在写任何文件之前检查时长。推荐导出到新的目录，失败不删除旧包。未指定参数时仍按 15 秒分段；原生烁皓 storyboard 按已有分段校验，不自动重排。此功能不调用模型、不生成画面。
+
+参考：[烁皓 2.3.0 的生成时长参数](https://github.com/eternityspring/shuohao-skills/commit/c383e7883)；按本仓 shots.json 和投产入口独立实现。

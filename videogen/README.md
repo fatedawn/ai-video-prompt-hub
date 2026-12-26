@@ -173,3 +173,7 @@ cd videogen && npm test     # 17 个测试：8 个云端通道 + ComfyUI 的提�
 - 附带的 ComfyUI 工作流未在 GPU 上实测。
 - 英文提示词只是骨架（参数和约束是英文，镜头描述仍是中文），要地道英文请自行翻译；在 `shots.json` 里填 `prompt_en` 后再导出即用你的译文。
 - 生成内容是否可商用取决于你使用的平台条款和模型许可证，与本工具无关。
+
+### 分镜时长预算
+
+`plan` 支持 `--max-segment 8 --min-cut 2 --max-cut 5`：把每段和每切的秒数写入 `shots.json`，后续校验与 H3 / Seedance 投产包共用，超限不写包。[示例与边界](../tools/shuohao-export/README.md#按模型的单次生成上限分包v030)。

@@ -10,6 +10,7 @@
  * Ported gate ids: segment-cap, cut-length, h3-structure, seedance-shot, prompt-no-names
  * (plus soft helpers for hub text lint).
  */
+import { durationProblems } from './duration.mjs';
 import {
   CJK,
   CAMERA_MOVES,
@@ -23,7 +24,6 @@ import {
   h3Remainder,
   paramsOf,
   cutStarts,
-  segSeconds,
   toBoard,
 } from './core.mjs';
 
@@ -41,8 +41,8 @@ export function gateReport(board, ctx = {}) {
   const params = paramsOf(board);
   // hub-bridged boards already widen cut window; strictDrama forces 2–5s
   if (ctx.strictDrama) {
-    params.minCutSeconds = DEFAULT_PARAMS.minCutSeconds;
-    params.maxCutSeconds = DEFAULT_PARAMS.maxCutSeconds;
+    params.minCutSeconds = Math.max(params.minCutSeconds, DEFAULT_PARAMS.minCutSeconds);
+    params.maxCutSeconds = Math.min(params.maxCutSeconds, DEFAULT_PARAMS.maxCutSeconds);
   }
   const eps = Array.isArray(board?.episodes) ? board.episodes : [];
   const promptLang = board?.promptLang ?? 'en';
@@ -50,7 +50,7 @@ export function gateReport(board, ctx = {}) {
     ...(ctx.names ?? []),
     ...(board.characterNames ?? []),
   ].filter(Boolean))];
-  const bad = { segCap: [], cutLen: [], h3s: [], names: [], sd: [] };
+  const bad = { ...durationProblems(board, params), h3s: [], names: [], sd: [] };
   const checkH3 = ctx.requireH3 !== false; // default on when h3Prompt present
   const checkSd = ctx.requireSeedance !== false;
 
@@ -58,10 +58,6 @@ export function gateReport(board, ctx = {}) {
     for (const seg of ep?.segments ?? []) {
       const sid = seg?.id ?? '?';
       const cuts = seg?.cuts ?? [];
-      const total = segSeconds(seg);
-      if (!(total > 0) || total > params.maxSegmentSeconds) {
-        bad.segCap.push(`${sid} 共 ${total} 秒（上限 ${params.maxSegmentSeconds}）`);
-      }
 
       const h3 = String(seg?.h3Prompt ?? '');
       const hasH3 = Boolean(h3.trim());
@@ -96,9 +92,6 @@ export function gateReport(board, ctx = {}) {
 
       cuts.forEach((cut, ci) => {
         const cid = `${sid}#${ci + 1}`;
-        if (!(cut?.seconds >= params.minCutSeconds) || cut.seconds > params.maxCutSeconds) {
-          bad.cutLen.push(`${cid} ${cut?.seconds ?? '?'} 秒（期望 ${params.minCutSeconds}–${params.maxCutSeconds}）`);
-        }
         if (checkSd) {
           const shot = String(cut?.shot ?? '');
           if (!shot.trim()) {

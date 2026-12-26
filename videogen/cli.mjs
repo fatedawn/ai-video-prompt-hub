@@ -2,6 +2,7 @@
 // videogen — storyboard (镜头N) → video clips via cloud APIs (BYO key) / your own GPU (ComfyUI) / manual web
 // round-trip → one assembled MP4 with open TTS voice-over and word-timed subtitles.
 // Original code for ai-video-prompt-hub/videogen. Keys are read from env / .env only; never stored or uploaded by us.
+import { planLimits } from '../tools/shuohao-export/lib/duration.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadEnv } from './lib/env.mjs';
@@ -14,6 +15,7 @@ import { assemble } from './lib/assemble.mjs';
 const HELP = `用法: node videogen/cli.mjs <命令> [参数]
 
   plan      <分镜.md|txt> [--out shots.json] [--unit shot|segment] [--aspect 9:16] [--refs 参考图目录]
+            [--max-segment 秒] [--min-cut 秒] [--max-cut 秒]   写入项目时长预算（校验和投产包共用）
             把仓库格式的分镜提示词（[全局]…/镜头N：/[0-3秒]/第N段）拆成镜头清单 shots.json
   providers                                   列出所有生成通道、需要的环境变量、是否已配置
   gen       <shots.json> --provider seedance|kling|minimax|veo|fal|replicate|runway|luma|comfyui
@@ -65,6 +67,8 @@ async function main() {
     if (!src) throw new Error('用法: plan <分镜.md> [--out shots.json]');
     const out = path.resolve(a.out || 'shots.json');
     const sb = readStoryboardFile(src, { unit: a.unit, aspect: a.aspect });
+    const limits = planLimits(a);
+    if (limits) sb.params = { ...sb.params, ...limits };
     fs.mkdirSync(path.dirname(out), { recursive: true });
     if (a.refs) attachRefs(sb, path.resolve(a.refs), path.dirname(out));
     writeJson(out, sb);

@@ -10,6 +10,7 @@
  * See references/*.md and NOTICE / ATTRIBUTION.md /
  * LICENSES/eternityspring_shuohao-skills-Apache-2.0.txt
  */
+import { centis, checkedLimits, durationProblems, exceeds, hubDuration, hubLimits } from './duration.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -22,7 +23,7 @@ export const DEFAULT_PARAMS = {
 };
 
 export function paramsOf(doc) {
-  return { ...DEFAULT_PARAMS, ...(doc?.params ?? {}) };
+  return checkedLimits({ ...DEFAULT_PARAMS, ...(doc?.params ?? {}) });
 }
 
 export const SHOT_SIZES = {
@@ -90,8 +91,8 @@ export function cutStarts(cuts) {
   const starts = [];
   let t = 0;
   for (const c of cuts ?? []) {
-    starts.push(r1(t));
-    t += c?.seconds ?? 0;
+    starts.push(t / 100);
+    t += centis(c?.seconds ?? 0);
   }
   return starts;
 }
@@ -159,7 +160,7 @@ export function slug(name) {
 }
 
 export const segSeconds = (segment) =>
-  r1((segment?.cuts ?? []).reduce((n, c) => n + (c?.seconds ?? 0), 0));
+  (segment?.cuts ?? []).reduce((ticks, c) => ticks + centis(c?.seconds ?? 0), 0) / 100;
 
 export function seedancePrompt(seg, { names = {}, image = null, constraints = [] } = {}) {
   const nm = {
@@ -258,6 +259,8 @@ export function exportPack(
   board,
   { imageExists = () => false, sheetExists = () => false, dir = '.', protocol = 'h3', names = {}, constraints = [] } = {},
 ) {
+  const { segCap, cutLen } = durationProblems(board, paramsOf(board));
+  if (segCap.length || cutLen.length) throw new Error('时长预算未通过：' + [...segCap, ...cutLen].join('；'));
   const prefix = dir === '.' ? '' : `${dir}/`;
   const files = [];
   const manifest = [];
@@ -365,7 +368,8 @@ export function cleanShotBody(shotText) {
 }
 
 export function hubShotsToBoard(shotsDoc, { maxSegmentSeconds } = {}) {
-  const cap = maxSegmentSeconds ?? DEFAULT_PARAMS.maxSegmentSeconds;
+  const limits = hubLimits({ ...shotsDoc.params, ...(maxSegmentSeconds === undefined ? {} : { maxSegmentSeconds }) });
+  const cap = limits.maxSegmentSeconds;
   const bySeg = new Map();
   for (const s of shotsDoc.shots ?? []) {
     const seg = s.segment ?? 1;
@@ -384,7 +388,7 @@ export function hubShotsToBoard(shotsDoc, { maxSegmentSeconds } = {}) {
       const cuts = bucket.map((s) => {
         const body = cleanShotBody(s.shot_text || s.prompt_zh || '');
         return {
-          seconds: Math.max(0.1, Number(s.duration) || 4),
+          seconds: hubDuration(s),
           size: guessSize(s.shot_text),
           camera: guessCamera(s.shot_text),
           shot: body,
@@ -415,8 +419,8 @@ export function hubShotsToBoard(shotsDoc, { maxSegmentSeconds } = {}) {
       bucketSec = 0;
     };
     for (const s of list) {
-      const d = Math.max(0.1, Number(s.duration) || 4);
-      if (bucket.length && bucketSec + d > cap) flush();
+      const d = hubDuration(s);
+      if (bucket.length && exceeds(bucketSec + d, cap)) flush();
       bucket.push(s);
       bucketSec += d;
     }
@@ -430,9 +434,7 @@ export function hubShotsToBoard(shotsDoc, { maxSegmentSeconds } = {}) {
     promptLang: 'en',
     params: {
       ...DEFAULT_PARAMS,
-      maxSegmentSeconds: cap,
-      minCutSeconds: 1,
-      maxCutSeconds: Math.max(cap, 30),
+      ...limits,
     },
     characterNames: names,
     episodes: [{ ep: 1, segments }],

@@ -117,7 +117,7 @@ export function parseStoryboard(src, o = {}) {
     const tail = s.tail.join('\n');
     if (o.unit === 'segment' || !s.shots.length) {
       const body = s.raw.filter((l) => !NEG_TAGS.some((t) => l.startsWith(`[${t}]`))).join('\n');
-      shots.push(mkShot(`S${S}_all`, s.n, 0, totalOf(s) || s.shots.reduce((a, x) => a + (x.to != null ? x.to - x.from : o.defaultShot || 4), 0) || 8, body, body, negative, names, aspect, s));
+      shots.push(mkShot(`S${S}_all`, s.n, 0, totalOf(s) || s.shots.reduce((a, x) => a + (x.to != null ? x.to - x.from : o.defaultShot || 4), 0) || 8, body, body, negative, names, aspect, s, s.shots.some(x => x.to != null)));
       continue;
     }
     const total = totalOf(s);
@@ -128,7 +128,7 @@ export function parseStoryboard(src, o = {}) {
       const dur = x.to != null ? x.to - x.from : Math.round(each * 2) / 2;
       const order = `（共 ${s.shots.length} 个镜头中的第 ${k + 1} 个；只生成这一个镜头，单镜头，不要切镜）`;
       const prompt = [ctx, `${x.to != null ? `[${x.from}-${x.to}秒]` : `镜头${x.n}`}：${x.text}`, tail, order].filter(Boolean).join('\n');
-      shots.push(mkShot(`S${S}_shot${String(k + 1).padStart(2, '0')}`, s.n, k + 1, dur, prompt, x.text, negative, names, aspect, s));
+      shots.push(mkShot(`S${S}_shot${String(k + 1).padStart(2, '0')}`, s.n, k + 1, dur, prompt, x.text, negative, names, aspect, s, x.to != null));
     });
   }
   // guess a voice per character from the words around its definition (女人/他/姐姐…); users can edit shots.json
@@ -158,10 +158,10 @@ export function parseStoryboard(src, o = {}) {
   };
 }
 
-function mkShot(id, seg, index, duration, prompt, shotText, negative, names, aspect, s) {
+function mkShot(id, seg, index, duration, prompt, shotText, negative, names, aspect, s, explicitTiming = false) {
   const refs = [...new Set([...(prompt.match(/@(?:图片|图像|视频|音频)\d+/g) || [])])].map((tag) => ({ tag, path: null, url: null, role: /视频/.test(tag) ? 'reference_video' : 'reference_image' }));
   return {
-    id, segment: seg, index, duration: Math.max(1, duration), aspect,
+    id, segment: seg, index, duration: explicitTiming ? duration : Math.max(1, duration), aspect,
     prompt_zh: prompt,
     prompt_en: '',
     shot_text: shotText,
