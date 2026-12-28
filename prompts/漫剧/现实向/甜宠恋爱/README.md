@@ -1,6 +1,6 @@
 # 漫剧/现实向/甜宠恋爱
 
-共 20 条（由 `scripts/build_index.py` 自动生成，请勿手改）。
+共 23 条（由 `scripts/build_index.py` 自动生成，请勿手改）。
 
 | 标题 | 语言 | 模型 | 画风 | 收录来源 | 原作者 / 原帖 |
 |---|---|---|---|---|---|
@@ -13,6 +13,7 @@
 | [Romantic Pencil Sketch Animation](grok-6973--Romantic-Pencil-Sketch-Animation.md) | English | Grok Imagine | 绘画风 | [awesome-grok-imagine-prompts](https://github.com/YouMind-OpenLab/awesome-grok-imagine-prompts) | [joscilene Laura](https://x.com/joscilene_maria/status/2074851707507355664) |
 | [Use the attached THE CRÈME BRÛLÉE storyboard as exact visual reference. Create…](renoise-2066513554186879431--Use-the-attached-THE-CRÈME-BRÛLÉE-storyb.md) | English | Seedance 2.0 | 3D卡通 | [awesome-seedance-prompts](https://github.com/renoise-ai/awesome-seedance-prompts) | [TechieSA](https://x.com/TechieBySA/status/2066513554186879431) |
 | [丈夫误把洗衣求助当浪漫邀约](goodcase-im-shahid7-seedance-ai-b4d2ba40a750--丈夫误把洗衣求助当浪漫邀约.md) | English | Seedance（版本未注明） | 3D卡通 | [awesome-seedance](https://github.com/LearnPrompt/awesome-seedance) | [@im_shahid7](https://x.com/im_shahid7/status/2091754978348339299) |
+| [从浪漫晚餐到午夜零食的喜剧](youmind-13215--从浪漫晚餐到午夜零食的喜剧.md) | English | Seedance 2.0 | 3D卡通 | [awesome-seedance-2-prompts](https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts) | [liana](https://x.com/Lianaalane/status/2116402455315718306) |
 | [动漫表情强度控制](youmind-5615--动漫表情强度控制.md) | English | Seedance 2.0 | 2D日漫 | [awesome-seedance-2-prompts](https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts) | [Jason W - AI](https://x.com/PocketScreenAI/status/2061679830714970140) |
 | [动漫风格邂逅提示词](youmind-6339--动漫风格邂逅提示词.md) | 日本語 | Seedance 2.0 | 2D日漫 | [awesome-seedance-2-prompts](https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts) | [DACO@AIクリエイト](https://x.com/DACO_2026/status/2069207386192228510) |
 | [动画咖啡杯的浪漫故事](youmind-4786--动画咖啡杯的浪漫故事.md) | English | Seedance 2.0 | 绘画风 | [awesome-seedance-2-prompts](https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts) | [Soulful Ai](https://x.com/soulful__ai/status/2054891682089627714) |
@@ -24,3 +25,5 @@
 | [电影漫画式浪漫：天桥告白](youmind-1798--电影漫画式浪漫-天桥告白.md) | English | Seedance 2.0 | 2D日漫 | [awesome-seedance-2-prompts](https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts) | [Aaron Sun](https://x.com/AaronYSun/status/2034842722364797397) |
 | [皮克斯风格的跳舞情侣](youmind-5580--皮克斯风格的跳舞情侣.md) | English | Seedance 2.0 | 3D卡通 | [awesome-seedance-2-prompts](https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts) | [ÀBDŪLLÂH](https://x.com/itxabdullaa/status/2061323016873836888) |
 | [皮克斯风格草莓甜甜圈动画](grok-9434--皮克斯风格草莓甜甜圈动画.md) | 中文 | Grok Imagine | 3D卡通 | [awesome-grok-imagine-prompts](https://github.com/YouMind-OpenLab/awesome-grok-imagine-prompts) | [Tenghao hsu](https://x.com/HsuTenghao19046/status/2089388405990064618) |
+| [秋日长椅上送花后的温柔拥抱](goodcase-seedance-2-5-a-little-romance-unexpected-forgivenes--秋日长椅上送花后的温柔拥抱.md) | English | Seedance 2.5 | 3D卡通 | [awesome-seedance](https://github.com/LearnPrompt/awesome-seedance) | [@aiwithaly](https://x.com/aiwithaly/status/2120750548609597605) |
+| [韩国爱情故事 3D 动画](youmind-12831--韩国爱情故事-3D-动画.md) | English | Seedance 2.0 | 3D卡通 | [awesome-seedance-2-prompts](https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts) | [Julia Clark](https://x.com/JuliaClarky/status/2112763209836835000) |

@@ -1,6 +1,6 @@
 <!-- 本文件由 `node router/cli.mjs build-catalog` 从 catalog/registry.json 生成，请改 registry.json 后重新生成 -->
 
-# 视频 MCP（7 个活跃 · 1 个历史）
+# 视频 MCP（8 个活跃 · 1 个历史）
 
 和视频生成、配音、工作流相关的 MCP 服务器，以及 mcp.film 这个「MCP 目录」本身（我们不内置它的数据）。非官方、可能违反平台条款的接口服务器不收录。
 
@@ -10,6 +10,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [MiniMax-AI/MiniMax-MCP](https://github.com/MiniMax-AI/MiniMax-MCP) | 1583 | 2026-08-20 | MIT | MiniMax 官方 MCP：语音、克隆、图像、海螺视频、音乐。调用需要你自己的 API key | Agent 调海螺视频 / 配音 | MiniMax 官方 MCP，语音克隆和视频一站式 | — | 路线② videogen：与 videogen 的 minimax provider 同类，走 MCP 而不是本仓库 CLI；key 不要写进仓库 | B-videogen | API key | 中英 |
 | [joenorton/comfyui-mcp-server](https://github.com/joenorton/comfyui-mcp-server) | 407 | 2026-02-17 | Apache-2.0 | 本地 ComfyUI 的 MCP 服务器，Apache-2.0，用来提交和查看工作流 | 让 Agent 通过 MCP 调用 | 本地 ComfyUI 的 MCP 服务器，Apache-2.0，用来提交和查看工作流（需要自己的显卡） | — | 路线② videogen：目录里另有其他 ComfyUI MCP；选一个即可，不要同时把 key 或工作流密钥提交到 git | B-videogen | GPU | 英文 |
+| [wchao6891/PromptDirector](https://github.com/wchao6891/PromptDirector) | 340 | 2026-10-22 | Apache-2.0<br><sub>Apache-2.0 code; third-party asset notices separate</sub> | 本地素材与提示词归档及 MCP 检索参考；不连接用户的浏览器或账户 | 本地案例库；MCP 参考素材 | 本地素材与提示词归档及 MCP 检索参考；不连接用户的浏览器或账户 | — | 仅索引或方法参考，未安装/执行；第三方内容不自动授权；按来源提交链接和授权范围使用，不直接运行外部脚本。 | M-method B-videogen | Agent额度 | 中英 |
 | [artokun/comfyui-mcp-panel](https://github.com/artokun/comfyui-mcp-panel) | 125 | 2026-10-05 | MIT | ComfyUI 侧边面板，让 Claude 或 ChatGPT 订阅里的 Agent 直接驱动本地 ComfyUI | 让 Agent 通过 MCP 调用 | ComfyUI 侧边面板，让 Claude 或 ChatGPT 订阅里的 Agent 直接驱动本地 ComfyUI（需要自己的显卡） | — | 路线② videogen：和 stills2video 互补：Agent 在面板里调工作流，批量出片仍可用 stills2video render --backend comfyui | B-videogen S-stills | GPU/Agent额度 | 英文 |
 | [luminarylane/fal-mcp-server](https://github.com/luminarylane/fal-mcp-server) | 58 | 2026-05-04 | MIT | 社区版 fal MCP，用 fal 的密钥调用其视频/图像模型 | 让 Agent 通过 MCP 调用 | 社区版 fal MCP，用 fal 的密钥调用其视频/图像模型（需要 API key） | — | 路线② videogen：videogen 已有 fal provider；这是 MCP 形态的同类入口 | B-videogen | API key | 英文 |
 | [AceDataCloud/SeedanceMCP](https://github.com/AceDataCloud/SeedanceMCP) | 20 | 2026-10-08 | MIT<br><sub>MIT 只覆盖这个 MCP 代码。生成服务的条款以 AceData / 模型提供方为准。</sub> | 第三方 Seedance API 的 MCP 封装，需要该服务的 key，不是字节官方客户端 | 让 Agent 通过 MCP 调用 | 第三方 Seedance API 的 MCP 封装，需要该服务的 key，不是字节官方客户端（需要 API key） | — | 路线② videogen：没有官方 API、又接受第三方中转时的选项；key 放在你自己的环境变量里 | B-videogen | API key | 英文 |

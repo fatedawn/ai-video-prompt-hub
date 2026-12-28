@@ -6,7 +6,7 @@
   "type": "module",
   "bin": { "ai-video-router": "./cli.mjs" },
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test",
     "examples": "node cli.mjs examples",
     "catalog": "node cli.mjs build-catalog",
     "check": "node cli.mjs check"

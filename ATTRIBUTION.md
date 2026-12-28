@@ -374,3 +374,13 @@ ComfyUI 本体（GPL-3.0）只作为外部程序通过 HTTP API 调用。非商�
 | 示例 `examples/xiaowen-dad/` | Apache-2.0，© 2026 天机 | 演示用扁平源图与已转 SVG；非第三方素材 |
 
 工作流说明（扁平定妆 → VTracer → 核对）见 [`tools/flat2svg/README.md`](tools/flat2svg/README.md)。
+
+
+## 2026-12-28 增量同步与 Agent 注册
+
+旧条目和旧版权声明全部保留。本次新增提示词全文仅来自明确覆盖提示词数据的 prompts.chat CC0、UniqAI CC BY 4.0，以及 Flaq AI 标注原创并采用 MIT 的 H3 / Wan 示例。三方许可证原文见 `LICENSES/`，每条 Markdown 保留提交固定链接及署名。漫剧老李 V9 与 Toonflow 当前版本的四个明确模板继续使用其原 MIT 许可；旧版本不删除。
+
+- UniqAI：UniqAI, https://github.com/uniqaiapp/awesome-ai-video-prompts · `e6871a3c36c517a539809c2258d76b96bd8e728a`，CC BY 4.0 适用于 prompts/data。
+- Flaq AI：`flaqai/awesome-minimax-h3-video-prompts` · `9fed21c196ffa5495b8f6d8de29cc77ba71eb66d`，MIT；`flaqai/awesome_wan-3-0-prompts` · `bf264109c3d714a6f1e5e164eff89fe8b2ced6ab`，MIT。媒体和原帖内容没有复制。
+- AtlasCloud、BeatAPI、Muse、YouMind、LearnPrompt 社区来源的新候选仅保留标题、署名、出处和状态，未核实单条创作者的正文再分发权则不转载正文；BeatAPI 的 CC BY 仅适用自写文档。
+- 所有新外部项目仅注册引用入口，未安装/执行上游脚本或调用 API。详情与准确快照见 `data/agent_registry.json`、`data/upstream_refresh_2026_12_28.json`。

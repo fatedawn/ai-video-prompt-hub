@@ -174,3 +174,7 @@ node slides2video/cli.mjs import 课件.pptx --out .work/<slug> [--mode pages|re
 - 按《人工智能生成合成内容标识办法》和平台规则标注 AI 生成。
 - 完整清单（各路线命令、代码吸收规则、字体不入库）见 [`references/qa-compliance.md`](references/qa-compliance.md)。
 - 给用户的最终回复：成片路径、用到的提示词/模板 id 和来源许可、花费（如有）、下一步可选升级。
+
+## Agent 自主选型（MCP 0.3）
+
+如果已配置本仓库的只读 MCP，优先使用 `select_agent_video_plan`：传入 `content` 或已知 `prompt_id`，按内容发现路线、多个风格候选、模型族参考、提示词 ID、模板和来源。可用 `preferred_style` 自由描述/覆盖注册风格，`preferred_model` 指定模型偏好；`choose_video_style` 可单独比较风格，`list_agent_registry` 可按模型/主题发现已登记的来源和 Agent skill。`search_video_prompts` 支持相关度、来源、媒介、题材、画风、画幅、模式、时长和访问等级筛选。仅链接条目不返回正文，外部项目不自动安装；模型族候选不意味着已验证 API 可用或授权生成。未配置 MCP 时继续使用 router CLI。预算未知默认 free-cpu，任何真实生成/付费调用前确认具体预算、模型、素材权利和用户明确授权。

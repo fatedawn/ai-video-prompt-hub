@@ -1,0 +1,979 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-28",
+  "note": "Sources are verified snapshots/metadata, not installed integrations or render-tested capabilities. Full-text rights and outputs are independently scoped. Default selection is read-only.",
+  "sources": [
+    {
+      "repo": "YouMind-OpenLab/awesome-seedance-2-prompts",
+      "canonical_repo": "YouMind-OpenLab/awesome-seedance-2-prompts",
+      "pinned": "c6b6773dc006309c96becc2f12584ec7249bc4ca",
+      "head": "8aa48d2fa229d2e660848a078ac91a95b14a1548",
+      "head_date": "2026-11-28T17:02:04Z",
+      "availability": "pulled",
+      "kind": "existing-source",
+      "url": "https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts",
+      "import_counts": {
+        "link-only": 223
+      },
+      "adapter": "existing",
+      "models": [
+        "Seedance 2.0"
+      ],
+      "tags": [
+        "existing",
+        "提示词",
+        "模板"
+      ]
+    },
+    {
+      "repo": "LearnPrompt/awesome-seedance",
+      "canonical_repo": "LearnPrompt/awesome-seedance",
+      "pinned": "487c166e2f09487016452b90fec5e19a470af883",
+      "head": "ef86e8707e4dea50449f4d9308e4522d8051dff6",
+      "head_date": "2026-12-27T22:04:46Z",
+      "availability": "pulled",
+      "kind": "existing-source",
+      "url": "https://github.com/LearnPrompt/awesome-seedance",
+      "import_counts": {
+        "link-only": 380
+      },
+      "adapter": "existing",
+      "models": [
+        "Seedance",
+        "Kling",
+        "Runway"
+      ],
+      "tags": [
+        "existing",
+        "提示词",
+        "模板"
+      ]
+    },
+    {
+      "repo": "ZeroLu/awesome-seedance",
+      "canonical_repo": "ZeroLu/awesome-seedance",
+      "pinned": "fd0d8000702ae3a8ae5240d3e4717b2546186970",
+      "head": "64eba2354578ebb19b830b0aeff3f7b966d457d7",
+      "head_date": "2026-12-28T00:21:58Z",
+      "availability": "pulled",
+      "kind": "existing-source",
+      "url": "https://github.com/ZeroLu/awesome-seedance",
+      "import_counts": {},
+      "adapter": "existing",
+      "models": [
+        "Seedance 2.0"
+      ],
+      "tags": [
+        "existing",
+        "提示词",
+        "模板"
+      ]
+    },
+    {
+      "repo": "Emily2040/seedance-2.0",
+      "canonical_repo": "Emily2040/seedance-2.0",
+      "pinned": "4668457e560eee06e95d7fcfdf441c8c0bba802e",
+      "head": "4668457e560eee06e95d7fcfdf441c8c0bba802e",
+      "head_date": "2026-09-26T18:46:11Z",
+      "availability": "pulled",
+      "kind": "existing-source",
+      "url": "https://github.com/Emily2040/seedance-2.0",
+      "import_counts": {},
+      "adapter": "existing",
+      "models": [
+        "Seedance 2.0"
+      ],
+      "tags": [
+        "existing",
+        "提示词",
+        "模板"
+      ]
+    },
+    {
+      "repo": "dexhunter/seedance2-skill",
+      "canonical_repo": "dexhunter/seedance2-skill",
+      "pinned": "516284d5bab58361bfdfed3cc96cee3e837d4c44",
+      "head": "516284d5bab58361bfdfed3cc96cee3e837d4c44",
+      "head_date": "2026-09-19T18:18:49Z",
+      "availability": "pulled",
+      "kind": "existing-source",
+      "url": "https://github.com/dexhunter/seedance2-skill",
+      "import_counts": {},
+      "adapter": "existing",
+      "models": [
+        "Seedance 2.0"
+      ],
+      "tags": [
+        "existing",
+        "提示词",
+        "模板"
+      ]
+    },
+    {
+      "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+      "canonical_repo": "lixiaoxiao9888-create/manju-laoli-skill",
+      "pinned": "079df685f7cf2f0de635362bd359c233db38f9fe",
+      "head": "0c4aa4628118c86e84fedc093d98287cbf8513bf",
+      "head_date": "2026-12-26T12:22:31Z",
+      "availability": "pulled",
+      "kind": "existing-source",
+      "url": "https://github.com/lixiaoxiao9888-create/manju-laoli-skill",
+      "import_counts": {},
+      "adapter": "existing",
+      "models": [
+        "Seedance 2.6",
+        "Seedance 2.5",
+        "Seedance 2.0"
+      ],
+      "tags": [
+        "existing",
+        "提示词",
+        "模板"
+      ]
+    },
+    {
+      "repo": "HBAI-Ltd/Toonflow-app",
+      "canonical_repo": "HBAI-Ltd/Toonflow-app",
+      "pinned": "72a895c26aab3f54c5a914517615362208fa6008",
+      "head": "51faf98863adbcdfce8058bd8cf01cc772f4f53f",
+      "head_date": "2026-12-19T18:49:20Z",
+      "availability": "pulled",
+      "kind": "existing-source",
+      "url": "https://github.com/HBAI-Ltd/Toonflow-app",
+      "import_counts": {},
+      "adapter": "existing",
+      "models": [
+        "Seedance",
+        "MiniMax H3"
+      ],
+      "tags": [
+        "existing",
+        "提示词",
+        "模板"
+      ]
+    },
+    {
+      "repo": "renoise-ai/awesome-seedance-prompts",
+      "canonical_repo": "renoise-ai/awesome-seedance-prompts",
+      "pinned": "904b6caffa21c2b114bb93e1bd0e37ba80b3dd10",
+      "head": "e5c51da8c1844cb93de0cada4219a565733e7506",
+      "head_date": "2026-12-27T20:26:23Z",
+      "availability": "pulled",
+      "kind": "existing-source",
+      "url": "https://github.com/renoise-ai/awesome-seedance-prompts",
+      "import_counts": {},
+      "adapter": "existing",
+      "models": [
+        "Seedance 2.0"
+      ],
+      "tags": [
+        "existing",
+        "提示词",
+        "模板"
+      ]
+    },
+    {
+      "repo": "YouMind-OpenLab/awesome-grok-imagine-prompts",
+      "canonical_repo": "YouMind-OpenLab/awesome-grok-imagine-prompts",
+      "pinned": "26f21c011757ebacda29516bcbef65dcf5053f23",
+      "head": "7fa1dac9438cd511af0b61d9ca3bf4bbc5df4823",
+      "head_date": "2026-11-28T17:00:02Z",
+      "availability": "pulled",
+      "kind": "existing-source",
+      "url": "https://github.com/YouMind-OpenLab/awesome-grok-imagine-prompts",
+      "import_counts": {
+        "link-only": 429
+      },
+      "adapter": "existing",
+      "models": [
+        "Grok Imagine"
+      ],
+      "tags": [
+        "existing",
+        "提示词",
+        "模板"
+      ]
+    },
+    {
+      "repo": "hanshs474/seedance-prompts-mcp",
+      "canonical_repo": "hanshs474/seedance-prompts-mcp",
+      "pinned": "05917c359eeeefd3bfbc37fe9b18c56018d22ebc",
+      "head": null,
+      "head_date": null,
+      "availability": "unavailable",
+      "kind": "existing-source",
+      "url": "https://github.com/hanshs474/seedance-prompts-mcp",
+      "import_counts": {},
+      "adapter": "existing",
+      "models": [
+        "Seedance"
+      ],
+      "tags": [
+        "existing",
+        "提示词",
+        "模板"
+      ]
+    },
+    {
+      "repo": "f/awesome-chatgpt-prompts",
+      "canonical_repo": "f/prompts.chat",
+      "pinned": "7d3f248962d1dca209d59e033524bcb86c2b26b8",
+      "head": "0b5fb18b0302d9d49e22eb5b7c9ab071885bf468",
+      "head_date": "2026-12-14T09:30:28Z",
+      "availability": "pulled",
+      "kind": "existing-source",
+      "url": "https://github.com/f/prompts.chat",
+      "import_counts": {
+        "full": 91,
+        "link-only": 1
+      },
+      "adapter": "existing",
+      "models": [
+        "Seedance",
+        "Veo 3",
+        "Veo 3.1"
+      ],
+      "tags": [
+        "existing",
+        "提示词",
+        "模板"
+      ]
+    },
+    {
+      "repo": "liu-kaining/Awesome-Veo3-Prompts",
+      "canonical_repo": "liu-kaining/Awesome-Veo3-Prompts",
+      "pinned": "366773db63827e07a09386a86fd0bbc9fd08eb39",
+      "head": "366773db63827e07a09386a86fd0bbc9fd08eb39",
+      "head_date": "2025-08-08T15:16:06Z",
+      "availability": "pulled",
+      "kind": "existing-source",
+      "url": "https://github.com/liu-kaining/Awesome-Veo3-Prompts",
+      "import_counts": {},
+      "adapter": "existing",
+      "models": [
+        "Veo 3"
+      ],
+      "tags": [
+        "existing",
+        "提示词",
+        "模板"
+      ]
+    },
+    {
+      "repo": "uniqaiapp/awesome-ai-video-prompts",
+      "kind": "prompt-data",
+      "models": [
+        "Kling 3",
+        "Veo 3",
+        "Wan 2.5",
+        "Seedance 2",
+        "Runway Gen-4"
+      ],
+      "tags": [
+        "广告",
+        "镜头运动",
+        "图生视频",
+        "自然",
+        "产品"
+      ],
+      "license_scope": "CC-BY-4.0 prompt data; MIT code",
+      "adapter": "structured",
+      "stars": 9,
+      "pushed_at": "2026-12-07T18:03:22Z",
+      "description": "Awesome AI video prompts for Kling 3.0, Veo 3, Wan 2.5, Runway and Seedance: curated text-to-video prompts with model, settings and why each works. CC BY 4.0.",
+      "head": "e6871a3c36c517a539809c2258d76b96bd8e728a",
+      "url": "https://github.com/uniqaiapp/awesome-ai-video-prompts",
+      "availability": "pulled",
+      "integration": "local index",
+      "import_counts": {
+        "full": 44
+      },
+      "source_candidate_count": 44
+    },
+    {
+      "repo": "flaqai/awesome-minimax-h3-video-prompts",
+      "kind": "prompt-data",
+      "models": [
+        "MiniMax H3"
+      ],
+      "tags": [
+        "剧情",
+        "广告",
+        "动作",
+        "UGC"
+      ],
+      "license_scope": "MIT author-created prompt examples; third-party media excluded",
+      "adapter": "structured",
+      "stars": 26,
+      "pushed_at": "2026-09-20T11:15:18Z",
+      "description": "🎬 awesome Minimax h3 AI video generation prompts — marketing, social, cinematic, UGC, ads, meme styles. Includes Minimax API guides and advanced video workflows. 1000+ prompt for video creation.",
+      "head": "9fed21c196ffa5495b8f6d8de29cc77ba71eb66d",
+      "url": "https://github.com/flaqai/awesome-minimax-h3-video-prompts",
+      "availability": "pulled",
+      "integration": "local index",
+      "import_counts": {
+        "full": 84
+      },
+      "source_candidate_count": 84
+    },
+    {
+      "repo": "flaqai/awesome_wan-3-0-prompts",
+      "kind": "prompt-data",
+      "models": [
+        "Wan 3.0"
+      ],
+      "tags": [
+        "电影感",
+        "动作",
+        "工业",
+        "电商"
+      ],
+      "license_scope": "MIT author-created prompt examples; original X content not copied",
+      "adapter": "structured",
+      "stars": 20,
+      "pushed_at": "2026-09-22T10:05:34Z",
+      "description": "🎬 awesome Wan 3.0 AI video generation prompts — marketing, social, cinematic, UGC, ads, meme styles. Includes Wan 3.0 API guides and advanced video workflows. 1000+ prompt for video creation.",
+      "head": "bf264109c3d714a6f1e5e164eff89fe8b2ced6ab",
+      "url": "https://github.com/flaqai/awesome_wan-3-0-prompts",
+      "availability": "pulled",
+      "integration": "local index",
+      "import_counts": {
+        "full": 150
+      },
+      "source_candidate_count": 150
+    },
+    {
+      "repo": "kinovi-ai/awesome-seedance-2-5-prompts",
+      "kind": "prompt-data",
+      "models": [
+        "Seedance 2.5"
+      ],
+      "tags": [
+        "视频示例",
+        "多语言"
+      ],
+      "license_scope": "MIT repository; creator rights require review",
+      "adapter": "reference",
+      "stars": 50,
+      "pushed_at": "2026-06-24T06:54:29Z",
+      "description": "A multilingual collection of Seedance 2.5 video generation prompts with thumbnail previews and playable examples.",
+      "head": "f5c2a69c23034cb3bdfd948f4c70648bab434637",
+      "url": "https://github.com/kinovi-ai/awesome-seedance-2-5-prompts",
+      "availability": "pulled",
+      "integration": "reference only — not installed or executed",
+      "import_counts": {},
+      "source_candidate_count": 0
+    },
+    {
+      "repo": "jnMetaCode/ai-shortfilm-prompts",
+      "kind": "agent-skill",
+      "models": [
+        "Sora",
+        "Kling",
+        "Veo",
+        "Seedance"
+      ],
+      "tags": [
+        "电影感",
+        "类型模板",
+        "质量评测",
+        "分镜"
+      ],
+      "license_scope": "MIT for repo-authored material; credits and NOTICE scope separately",
+      "adapter": "reference",
+      "stars": 645,
+      "pushed_at": "2026-12-21T07:03:25Z",
+      "description": "Claude Code Skill that turns any idea into a cinematic, model-ready video prompt — Sora · Kling · Veo · Seedance. 21 genre templates, 5-stage structure, eval-tested. Distilled from the AI short Hollywood director PJ Ace called \"one of the best short films I've seen in years.\"",
+      "head": "0a4f5cf102fb5cc8e9d34bb427671b49eb8bdfe3",
+      "url": "https://github.com/jnMetaCode/ai-shortfilm-prompts",
+      "availability": "pulled",
+      "integration": "reference only — not installed or executed",
+      "import_counts": {},
+      "source_candidate_count": 0
+    },
+    {
+      "repo": "Rylaispirit/cinematic-video-prompt-skill",
+      "kind": "agent-skill",
+      "models": [
+        "Veo 3",
+        "Kling",
+        "Sora",
+        "Runway"
+      ],
+      "tags": [
+        "镜头术语",
+        "灯光",
+        "构图",
+        "调色"
+      ],
+      "license_scope": "MIT repository-authored skill",
+      "adapter": "reference",
+      "stars": 266,
+      "pushed_at": "2026-09-27T16:36:37Z",
+      "description": "AI video prompt cheat sheet & Claude Skill: cinematic camera angles, camera movement, lighting, composition, color grading for Veo 3, Kling, Sora, Runway, Midjourney. 700+ terms with Vietnamese explanations.",
+      "head": "389c193cecafa6118989a2938b7cedc49be2456b",
+      "url": "https://github.com/Rylaispirit/cinematic-video-prompt-skill",
+      "availability": "pulled",
+      "integration": "reference only — not installed or executed",
+      "import_counts": {},
+      "source_candidate_count": 0
+    },
+    {
+      "repo": "aedev-tools/kling-3-prompting-skill",
+      "kind": "agent-skill",
+      "models": [
+        "Kling 3"
+      ],
+      "tags": [
+        "多镜头",
+        "关键帧",
+        "图生视频"
+      ],
+      "license_scope": "MIT repository-authored skill",
+      "adapter": "reference",
+      "stars": 31,
+      "pushed_at": "2026-02-09T10:51:54Z",
+      "description": "AI agent skill for writing cinema-grade Kling 3.0 video prompts — interactive builder for text-to-video, image-to-video, multi-shot, and keyframes",
+      "head": "3beb4cbb2c5cd7580d9b5f945238074514e8b5a3",
+      "url": "https://github.com/aedev-tools/kling-3-prompting-skill",
+      "availability": "pulled",
+      "integration": "reference only — not installed or executed",
+      "import_counts": {},
+      "source_candidate_count": 0
+    },
+    {
+      "repo": "LuoJiangYong/muse-video-skill",
+      "kind": "agent-skill",
+      "models": [],
+      "tags": [
+        "导演",
+        "编剧",
+        "摄影",
+        "美术",
+        "特效",
+        "声音",
+        "质量门"
+      ],
+      "license_scope": "MIT repo-authored skill; external case rights separate",
+      "adapter": "reference",
+      "stars": 629,
+      "pushed_at": "2026-12-23T03:06:13Z",
+      "description": "视频创作虚拟剧组引擎 — 创意 → 剧本/分镜/美术/提示词 → 模型调用指令；38 案例技法库 × 六角色协作（导演/编剧/摄影/美术/特效/声音）× 全流程质量门，产出直连下游视频模型，适配任何 AI Agent｜Virtual film-crew engine for video creation — idea → script, storyboard, art direction, prompts → model-ready calls. 38-case library × 6-role crew (director/writer/DP/art dir./VFX/sound) × review gates; downstream-ready output for any agent.",
+      "head": "17f4b713cd2b94fd0bd1b5594bfe98dbfee704bd",
+      "url": "https://github.com/LuoJiangYong/muse-video-skill",
+      "availability": "pulled",
+      "integration": "reference only — not installed or executed",
+      "import_counts": {},
+      "source_candidate_count": 0
+    },
+    {
+      "repo": "wchao6891/PromptDirector",
+      "kind": "tool-registry",
+      "models": [],
+      "tags": [
+        "本地提示词库",
+        "MCP",
+        "参考图",
+        "案例"
+      ],
+      "license_scope": "Apache-2.0 code; third-party asset notices separate",
+      "adapter": "reference",
+      "stars": 340,
+      "pushed_at": "2026-10-22T17:13:51Z",
+      "description": "Spot it. Save it. Free, local-first Chrome extension for images, videos and prompts. Explore 2,000+ curated cases and connect your library to AI Agents via MCP. 提示词导演",
+      "head": "18c214b5b2e5de029058dfc41e9cae6e0299cd07",
+      "url": "https://github.com/wchao6891/PromptDirector",
+      "availability": "pulled",
+      "integration": "reference only — not installed or executed",
+      "import_counts": {},
+      "source_candidate_count": 0
+    },
+    {
+      "repo": "AtlasCloudAI/awesome-seedance-2.5-prompts-skills",
+      "kind": "prompt-data",
+      "models": [
+        "Seedance 2.5"
+      ],
+      "tags": [
+        "短剧",
+        "广告",
+        "电商",
+        "镜头特效"
+      ],
+      "license_scope": "CC-BY-4.0 repository; original creator rights not independently verified",
+      "adapter": "structured",
+      "stars": 307,
+      "pushed_at": "2026-12-28T03:18:24Z",
+      "description": "100+ curated Seedance 2.5 prompts with real video previews, plus an installable Agent Skill that optimizes prompts, creates storyboards, and generates videos via Seedance models.",
+      "head": "89a5abb408305930ca24ff607132a8b9020709c5",
+      "url": "https://github.com/AtlasCloudAI/awesome-seedance-2.5-prompts-skills",
+      "availability": "pulled",
+      "integration": "local index",
+      "import_counts": {
+        "link-only": 1159,
+        "duplicate": 136
+      },
+      "source_candidate_count": 1295
+    },
+    {
+      "repo": "BeatAPI/awesome-minimax-h3-prompts",
+      "kind": "prompt-data",
+      "models": [
+        "MiniMax H3"
+      ],
+      "tags": [
+        "电影感",
+        "广告",
+        "动漫",
+        "UGC",
+        "来源证据"
+      ],
+      "license_scope": "CC-BY-4.0 documentation only; third-party prompts not relicensed; MIT validation code",
+      "adapter": "structured",
+      "stars": 235,
+      "pushed_at": "2026-12-25T03:56:39Z",
+      "description": "MiniMax H3 API & Prompt Gallery by BeatAPI — 550 source-verified MiniMax H3 video generation prompts across cinema, ads, anime, UGC & gameplay with playable WebM.",
+      "head": "3574a333a31c07a10ca94d11af7df9910acc85cd",
+      "url": "https://github.com/BeatAPI/awesome-minimax-h3-prompts",
+      "availability": "pulled",
+      "integration": "local index",
+      "import_counts": {
+        "link-only": 535,
+        "duplicate": 14,
+        "review_contact_or_credential_pattern": 1
+      },
+      "source_candidate_count": 550
+    },
+    {
+      "repo": "museaigen/awesome-muse-prompts",
+      "kind": "prompt-data",
+      "models": [
+        "Muse Video"
+      ],
+      "tags": [
+        "多语言",
+        "视觉参考",
+        "短视频"
+      ],
+      "license_scope": "MIT repository; third-party source rights need review",
+      "adapter": "structured",
+      "stars": 2221,
+      "pushed_at": "2026-12-22T08:33:38Z",
+      "description": "Curated Muse Image & Muse Video AI prompts with visual previews, sources, structured JSON dataset, and one-click online generation.",
+      "head": "cbd4c448810a842ac4a53b82ef4d82ea5e1816de",
+      "url": "https://github.com/museaigen/awesome-muse-prompts",
+      "availability": "pulled",
+      "integration": "local index",
+      "import_counts": {
+        "link-only": 119,
+        "duplicate": 1
+      },
+      "source_candidate_count": 120
+    },
+    {
+      "repo": "geekjourneyx/awesome-ai-video-prompts",
+      "kind": "agent-skill",
+      "models": [
+        "Veo",
+        "Sora",
+        "Runway",
+        "Pika",
+        "Kling"
+      ],
+      "tags": [
+        "官方指南",
+        "音画同步",
+        "分镜技术"
+      ],
+      "license_scope": "MIT for repository material; linked third-party references only",
+      "adapter": "reference",
+      "stars": 94,
+      "pushed_at": "2026-01-04T11:42:08Z",
+      "description": " A curated collection of AI video prompting resources, featuring official guides, prompt templates, cinematic    techniques, and audio-visual synchronization methods for Veo, Sora, Runway, Pika, Kling, and other leading   AI video tools.",
+      "head": "d40be833b743180d4ac9cf07e0e7163073ca63cd",
+      "url": "https://github.com/geekjourneyx/awesome-ai-video-prompts",
+      "availability": "pulled",
+      "integration": "reference only — not installed or executed",
+      "import_counts": {},
+      "source_candidate_count": 0
+    }
+  ],
+  "styles": [
+    {
+      "id": "cinematic-real",
+      "label": "电影级写实",
+      "aliases": [
+        "电影感",
+        "写实",
+        "真人",
+        "cinematic",
+        "photoreal",
+        "realistic",
+        "微表情",
+        "戏剧"
+      ],
+      "medium": [
+        "真人"
+      ],
+      "routes": [
+        "B",
+        "S"
+      ],
+      "model_families": [
+        "Seedance",
+        "MiniMax H3",
+        "Veo",
+        "Kling"
+      ]
+    },
+    {
+      "id": "anime-2d",
+      "label": "二维动漫",
+      "aliases": [
+        "动漫",
+        "番剧",
+        "anime",
+        "漫画",
+        "日漫",
+        "国漫",
+        "赛璐璐",
+        "手绘动画"
+      ],
+      "medium": [
+        "漫剧"
+      ],
+      "routes": [
+        "B",
+        "A"
+      ],
+      "model_families": [
+        "Seedance",
+        "MiniMax H3",
+        "Wan"
+      ]
+    },
+    {
+      "id": "stylized-3d",
+      "label": "3D卡通",
+      "aliases": [
+        "3d",
+        "卡通",
+        "q版",
+        "三维",
+        "3d卡通",
+        "stylized",
+        "toy",
+        "黏土"
+      ],
+      "medium": [
+        "漫剧"
+      ],
+      "routes": [
+        "B",
+        "A",
+        "C"
+      ],
+      "model_families": [
+        "Seedance",
+        "Kling",
+        "Wan"
+      ]
+    },
+    {
+      "id": "ink-fantasy",
+      "label": "水墨国风仙侠",
+      "aliases": [
+        "水墨",
+        "国风",
+        "仙侠",
+        "玄幻",
+        "武侠",
+        "ink wash",
+        "wuxia",
+        "奇幻"
+      ],
+      "medium": [
+        "漫剧",
+        "真人"
+      ],
+      "routes": [
+        "B",
+        "A",
+        "S"
+      ],
+      "model_families": [
+        "Seedance",
+        "MiniMax H3",
+        "Wan"
+      ]
+    },
+    {
+      "id": "storybook",
+      "label": "绘本治愈",
+      "aliases": [
+        "绘本",
+        "温暖",
+        "治愈",
+        "童话",
+        "儿童",
+        "storybook",
+        "cozy",
+        "温柔"
+      ],
+      "medium": [
+        "漫剧",
+        "其他"
+      ],
+      "routes": [
+        "A",
+        "B",
+        "S"
+      ],
+      "model_families": [
+        "Seedance",
+        "Wan"
+      ]
+    },
+    {
+      "id": "product-polish",
+      "label": "产品广告电影感",
+      "aliases": [
+        "产品",
+        "广告",
+        "商业",
+        "电商",
+        "带货",
+        "product",
+        "commercial",
+        "beauty",
+        "luxury"
+      ],
+      "medium": [
+        "真人",
+        "其他"
+      ],
+      "routes": [
+        "B",
+        "S",
+        "C"
+      ],
+      "model_families": [
+        "Seedance",
+        "Kling",
+        "MiniMax H3",
+        "Veo"
+      ]
+    },
+    {
+      "id": "ugc-doc",
+      "label": "UGC纪实",
+      "aliases": [
+        "ugc",
+        "vlog",
+        "纪实",
+        "纪录片",
+        "口播",
+        "生活",
+        "handheld",
+        "documentary"
+      ],
+      "medium": [
+        "真人",
+        "其他"
+      ],
+      "routes": [
+        "B",
+        "S"
+      ],
+      "model_families": [
+        "Kling",
+        "Veo",
+        "Seedance"
+      ]
+    },
+    {
+      "id": "action-vfx",
+      "label": "高动态特效",
+      "aliases": [
+        "特效",
+        "动作",
+        "打斗",
+        "运镜",
+        "科幻",
+        "action",
+        "vfx",
+        "sci-fi",
+        "炫酷",
+        "转场"
+      ],
+      "medium": [
+        "真人",
+        "漫剧"
+      ],
+      "routes": [
+        "B",
+        "C"
+      ],
+      "model_families": [
+        "Seedance",
+        "MiniMax H3",
+        "Wan",
+        "Kling"
+      ]
+    },
+    {
+      "id": "whiteboard",
+      "label": "白板手绘讲解",
+      "aliases": [
+        "白板",
+        "手绘",
+        "拆书",
+        "知识",
+        "教程",
+        "讲解",
+        "whiteboard",
+        "explain"
+      ],
+      "medium": [
+        "其他",
+        "漫剧"
+      ],
+      "routes": [
+        "A",
+        "P",
+        "C"
+      ],
+      "model_families": []
+    },
+    {
+      "id": "data-motion",
+      "label": "信息图与代码动效",
+      "aliases": [
+        "数据",
+        "图表",
+        "可视化",
+        "排名",
+        "数据动效",
+        "代码动效",
+        "chart",
+        "infographic",
+        "motion graphics"
+      ],
+      "medium": [
+        "其他"
+      ],
+      "routes": [
+        "C",
+        "P",
+        "A"
+      ],
+      "model_families": []
+    },
+    {
+      "id": "slides-science",
+      "label": "科普课件",
+      "aliases": [
+        "科普",
+        "课件",
+        "公式",
+        "数学",
+        "物理",
+        "ppt",
+        "science",
+        "lesson"
+      ],
+      "medium": [
+        "其他"
+      ],
+      "routes": [
+        "P",
+        "C",
+        "A"
+      ],
+      "model_families": []
+    },
+    {
+      "id": "atmosphere",
+      "label": "氛围风景空镜",
+      "aliases": [
+        "风景",
+        "空镜",
+        "氛围",
+        "自然",
+        "城市",
+        "日落",
+        "landscape",
+        "atmosphere",
+        "ambient"
+      ],
+      "medium": [
+        "其他",
+        "真人"
+      ],
+      "routes": [
+        "S",
+        "B"
+      ],
+      "model_families": [
+        "Wan",
+        "Kling",
+        "Veo",
+        "Seedance"
+      ]
+    },
+    {
+      "id": "stop-motion",
+      "label": "定格与材质动画",
+      "aliases": [
+        "定格",
+        "黏土",
+        "纸片",
+        "像素",
+        "stop motion",
+        "claymation",
+        "paper cut"
+      ],
+      "medium": [
+        "漫剧",
+        "其他"
+      ],
+      "routes": [
+        "B",
+        "A",
+        "C"
+      ],
+      "model_families": [
+        "Seedance",
+        "MiniMax H3",
+        "Wan"
+      ]
+    },
+    {
+      "id": "suspense",
+      "label": "悬疑惊悚",
+      "aliases": [
+        "悬疑",
+        "惊悚",
+        "恐怖",
+        "黑色电影",
+        "noir",
+        "thriller",
+        "mystery",
+        "horror"
+      ],
+      "medium": [
+        "真人",
+        "漫剧"
+      ],
+      "routes": [
+        "B",
+        "S"
+      ],
+      "model_families": [
+        "Seedance",
+        "MiniMax H3",
+        "Veo"
+      ]
+    }
+  ]
+}

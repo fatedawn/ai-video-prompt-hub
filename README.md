@@ -4,6 +4,14 @@
 
 *English: A local, license-aware index of public AI-video (Seedance etc.) prompts — animation (漫剧) and live-action (真人) kept strictly apart, full per-prompt attribution — plus tools to turn a storyboard into a finished video: a hand-drawn animator with a default host character 「天机」, a free offline Chinese TTS, and a video-generation layer (cloud APIs with your own keys / local ComfyUI / manual web round-trip). This repository's own code and content are Apache-2.0 (Copyright 2026 天机); third-party prompts keep their upstream licenses (MIT / CC BY 4.0) with credit to their original authors. Entries that failed the pre-publication content audit are listed by title, credit and link only.*
 
+## Agent 自主选型与来源注册（2026-12-28）
+
+- [`data/agent_registry.json`](data/agent_registry.json)：上游来源、Agent skill、模型族和风格注册，记录固定提交/许可范围/接入状态。外部 skill 是参考链接，不代表已安装或可调用。
+- MCP `list_agent_registry`：按模型或主题查来源；`choose_video_style`：根据内容或 `prompt_id` 返回有理由的多组风格；`select_agent_video_plan`：一次得到制作路线、风格、模型参考、提示词 ID、模板、来源和后续步骤。默认只读、free-cpu；不调用生成 API。
+- `search_video_prompts` 增加相关度排序、命中词、来源与 access 筛选；保留分页、署名及仅链接保护。
+- [`data/upstream_refresh_2026_12_28.json`](data/upstream_refresh_2026_12_28.json)：已登记与新发现来源的最新固定提交、候选/去重/审核和未完成项。本次增量不删除既有提示词；上游输出状态只是来源报告，并非本仓库复测。
+- `python3 scripts/check_upstreams.py`：并发只读检查已注册公开仓库的 HEAD 是否变化，不使用凭证、不写远程；增量导入仍需按源解析、许可证和审核流程确认。
+
 ## 我想……（用途 → 工具）
 
 | 我想…… | 用什么 | 一条命令 |
@@ -24,7 +32,7 @@
 | **分镜质量门**（段上限 / 切长 / H3 结构 / Seedance / 禁人名） | `videogen validate` + [`tools/shuohao-export/`](tools/shuohao-export/README.md) | `node videogen/cli.mjs validate work/shots.json --names 沈晚,林柔` |
 | **导出 MiniMax H3 / 即梦 Seedance 投产包** | [`tools/shuohao-export/`](tools/shuohao-export/README.md)；演示 [`banquet-twist`](tools/shuohao-export/examples/banquet-twist/) | `node tools/shuohao-export/cli.mjs export work/shots.json --protocol h3 --out work/h3-pack` |
 | 不知道该用哪条路线，想让 AI 按题材出方案 | [`router/`](router/README.md) + [`skills/ai-video-director/`](skills/ai-video-director/SKILL.md)（见下文「AI 导演 / Agent 使用」） | `node router/cli.mjs recommend "仙侠漫剧：……" --budget free-cpu` |
-| 找开源工具：手绘/白板/火柴人、Remotion、代码动效、视频 Agent 技能、漫剧方法论、幻灯片科普、配音字幕 | [`catalog/`](catalog/README.md)（322 个，只推荐 279 个 2026 年仍活跃的，已核验许可证，仅链接）· [`docs/项目用途地图.md`](docs/项目用途地图.md)（每个项目最适合做什么、怎么用）· [`tools/漫剧漫画代码项目.md`](tools/漫剧漫画代码项目.md) | `node router/cli.mjs search 火柴人 --cost free-cpu` |
+| 找开源工具：手绘/白板/火柴人、Remotion、代码动效、视频 Agent 技能、漫剧方法论、幻灯片科普、配音字幕 | [`catalog/`](catalog/README.md)（333 个，只推荐 290 个 2026 年仍活跃的，已核验许可证，仅链接）· [`docs/项目用途地图.md`](docs/项目用途地图.md)（每个项目最适合做什么、怎么用）· [`tools/漫剧漫画代码项目.md`](tools/漫剧漫画代码项目.md) | `node router/cli.mjs search 火柴人 --cost free-cpu` |
 
 预览（随仓库提交的小文件）：[天机设定图](docs/assets/tianji_sheet.png) · [天机剪影](docs/assets/tianji_silhouette.png) · [天机电影感特效展示（带配音）](docs/assets/tianji-showcase.mp4) · [路线 C 演示成片（替身片段）](docs/assets/videogen-route-c-demo.mp4) · [静图成片示例（纯 CPU，带配音）](docs/assets/stills2video-sample.mp4) · [扁平定妆→SVG 示例](tools/flat2svg/examples/xiaowen-dad/) · [烁皓投产桥演示](tools/shuohao-export/examples/banquet-twist/) · [吸收能力索引](demos/shuohao-absorb/README.md)
 
@@ -146,9 +154,9 @@ node router/cli.mjs search 白板 --zh native                                   
 
 11 个示例题材的完整方案在 [`router/examples/`](router/examples/)：仙侠漫剧、都市甜宠真人剧、知识科普口播、儿童绘本、悬疑短剧、产品带货、GitHub 项目推荐（天机）、DV vlog、只有图片无订阅、PPT 式科普、课件转视频。
 
-**外部项目目录 [`catalog/`](catalog/README.md)** 共 322 个项目，全部用 GitHub API 核验过（`verified_at` 2026-10-09），许可证读的是 LICENSE 原文，分 17 类。
+**外部项目目录 [`catalog/`](catalog/README.md)** 共 333 个项目，基线于 2026-10-09 核验；2026-12-28 对 13 个来源做了增量核验（以逐条 `verified_at` 为准），许可证读的是 LICENSE 原文，分 17 类。
 
-> **只收 2026 年活跃项目**：只推荐 2026-01-01 之后仍有代码推送的项目（当前 279 个；分界日期只写在 `catalog/registry.json` 的 `freshness.cutoff`）。停更、归档的 43 个项目不进推荐，只放在各分类页末尾折叠的「历史 / 不再推荐」里并写明原因；确实需要时 `recommend` / `search` 加 `--include-stale`（MCP 参数 `include_stale`）。每个活跃项目都写了**最适合做什么、强项、我们从中吸收了什么、怎么用**，汇总在 [`docs/项目用途地图.md`](docs/项目用途地图.md)。新的强项会被吸收进本仓库的六条路线：MIT / Apache / BSD 代码可移植并保留署名，GPL / AGPL 只借鉴思路，非商用 / 无许可证只给链接。
+> **只收 2026 年活跃项目**：只推荐 2026-01-01 之后仍有代码推送的项目（当前 290 个；分界日期只写在 `catalog/registry.json` 的 `freshness.cutoff`）。停更、归档的 43 个项目不进推荐，只放在各分类页末尾折叠的「历史 / 不再推荐」里并写明原因；确实需要时 `recommend` / `search` 加 `--include-stale`（MCP 参数 `include_stale`）。每个活跃项目都写了**最适合做什么、强项、我们从中吸收了什么、怎么用**，汇总在 [`docs/项目用途地图.md`](docs/项目用途地图.md)。新的强项会被吸收进本仓库的六条路线：MIT / Apache / BSD 代码可移植并保留署名，GPL / AGPL 只借鉴思路，非商用 / 无许可证只给链接。
 
 分类：
 
@@ -337,19 +345,20 @@ ai-video-prompt-hub/
 ## 统计
 
 <!-- STATS:START -->
-**提示词总数：13788 条**（跨来源去重后）；另有可复用模板 69 个（见 `templates/`）。
-其中 **13529 条** 的提示词版权属于第三方原作者（X/Twitter、微信公众号、博客等，已保留原作者与原帖链接），其中 11 条上游未给出可追溯的原帖链接（已在文件中标记 `no_traceable_original_post`）。
+**提示词总数：17003 条**（跨来源去重后）；另有可复用模板 73 个（见 `templates/`）。
+其中 **16466 条** 的提示词版权属于第三方原作者（X/Twitter、微信公众号、博客等，已保留原作者与原帖链接），其中 165 条上游未给出可追溯的原帖链接（已在文件中标记 `no_traceable_original_post`）。
 
-**全文收录 12827 条；仅标题 + 署名 + 链接 961 条**（发布前内容审核降级，见下表与 `CONTRIBUTING.md`「内容审核」）；另有 13 条因涉及未成年人或年龄不明人物的性化内容未收录（只在 `data/extraction_report.json` 记 id 与原因）。
+**全文收录 13196 条；仅标题 + 署名 + 链接 3807 条**（发布前内容审核降级，见下表与 `CONTRIBUTING.md`「内容审核」）；另有 13 条因涉及未成年人或年龄不明人物的性化内容未收录（只在 `data/extraction_report.json` 记 id 与原因）。
 
 | 降级原因 | 代码 | 条数 |
 |---|---|---|
-| 版权角色 / IP | `copyrighted-character` | 460 |
-| 真实人物 | `real-person` | 160 |
+| upstream-creator-rights-unverified | `upstream-creator-rights-unverified` | 2751 |
+| 版权角色 / IP | `copyrighted-character` | 506 |
+| 真实人物 | `real-person` | 186 |
 | 仇恨 | `hate` | 118 |
-| 品牌官方广告冒用风险 | `brand-ad` | 106 |
-| 性内容 | `sexual` | 103 |
-| 极端血腥 | `gore` | 12 |
+| 性内容 | `sexual` | 114 |
+| 品牌官方广告冒用风险 | `brand-ad` | 113 |
+| 极端血腥 | `gore` | 17 |
 | 毒品 / 武器 | `drugs-weapons` | 1 |
 | 自残 | `self-harm` | 1 |
 
@@ -357,84 +366,91 @@ ai-video-prompt-hub/
 
 | 来源仓库 | 收录条数（去重后归属） | 全文 | 仅链接 | 另作为重复项出现 | 上游许可 |
 |---|---|---|---|---|---|
-| [YouMind-OpenLab/awesome-seedance-2-prompts](https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts) | 6472 | 6235 | 237 | 15 | CC-BY-4.0 |
-| [LearnPrompt/awesome-seedance](https://github.com/LearnPrompt/awesome-seedance) | 631 | 615 | 16 | 164 | CC-BY-4.0 (curation) — prompt © original creator |
+| [YouMind-OpenLab/awesome-seedance-2-prompts](https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts) | 6695 | 6235 | 460 | 15 | CC-BY-4.0 |
+| [LearnPrompt/awesome-seedance](https://github.com/LearnPrompt/awesome-seedance) | 1011 | 615 | 396 | 164 | CC-BY-4.0 (curation) — prompt © original creator |
 | [ZeroLu/awesome-seedance](https://github.com/ZeroLu/awesome-seedance) | 44 | 40 | 4 | 26 | MIT |
 | [Emily2040/seedance-2.0](https://github.com/Emily2040/seedance-2.0) | 104 | 104 | 0 | 8 | MIT |
 | [lixiaoxiao9888-create/manju-laoli-skill](https://github.com/lixiaoxiao9888-create/manju-laoli-skill) | 7 | 7 | 0 | 0 | MIT |
 | [renoise-ai/awesome-seedance-prompts](https://github.com/renoise-ai/awesome-seedance-prompts) | 3940 | 3369 | 571 | 0 | CC-BY-4.0 |
-| [YouMind-OpenLab/awesome-grok-imagine-prompts](https://github.com/YouMind-OpenLab/awesome-grok-imagine-prompts) | 2432 | 2305 | 127 | 0 | CC-BY-4.0 |
+| [YouMind-OpenLab/awesome-grok-imagine-prompts](https://github.com/YouMind-OpenLab/awesome-grok-imagine-prompts) | 2861 | 2305 | 556 | 0 | CC-BY-4.0 |
 | [hanshs474/seedance-prompts-mcp](https://github.com/hanshs474/seedance-prompts-mcp) | 118 | 113 | 5 | 0 | MIT |
 | [f/awesome-chatgpt-prompts](https://github.com/f/awesome-chatgpt-prompts) | 10 | 10 | 0 | 0 | CC0-1.0 |
 | [liu-kaining/Awesome-Veo3-Prompts](https://github.com/liu-kaining/Awesome-Veo3-Prompts) | 30 | 29 | 1 | 0 | MIT |
+| [AtlasCloudAI/awesome-seedance-2.5-prompts-skills](https://github.com/AtlasCloudAI/awesome-seedance-2.5-prompts-skills) | 1159 | 0 | 1159 | 0 | CC-BY-4.0 (collection; creator rights unverified) |
+| [BeatAPI/awesome-minimax-h3-prompts](https://github.com/BeatAPI/awesome-minimax-h3-prompts) | 535 | 0 | 535 | 0 | CC-BY-4.0 (documentation only) |
+| [f/prompts.chat](https://github.com/f/prompts.chat) | 92 | 91 | 1 | 0 | CC0-1.0 |
+| [flaqai/awesome-minimax-h3-video-prompts](https://github.com/flaqai/awesome-minimax-h3-video-prompts) | 84 | 84 | 0 | 0 | MIT |
+| [flaqai/awesome_wan-3-0-prompts](https://github.com/flaqai/awesome_wan-3-0-prompts) | 150 | 150 | 0 | 0 | MIT |
+| [museaigen/awesome-muse-prompts](https://github.com/museaigen/awesome-muse-prompts) | 119 | 0 | 119 | 0 | MIT (repository; creator rights unverified) |
+| [uniqaiapp/awesome-ai-video-prompts](https://github.com/uniqaiapp/awesome-ai-video-prompts) | 44 | 44 | 0 | 0 | CC-BY-4.0 |
 
 ### 按分类（媒介 / 方向 / 题材）
 
-**漫剧** 2744 条（现实向 1438 / 特效向 1306）；**真人** 9738 条（现实向 5889 / 特效向 3849）；**其他** 1306 条
+**漫剧** 3078 条（现实向 1678 / 特效向 1400）；**真人** 12292 条（现实向 7884 / 特效向 4408）；**其他** 1633 条
 
 | 媒介 | 方向 | 题材 | 条数 |
 |---|---|---|---|
-| 漫剧 | 特效向 | [奇幻冒险](prompts/漫剧/特效向/奇幻冒险/) | 458 |
-| 漫剧 | 特效向 | [战斗大招](prompts/漫剧/特效向/战斗大招/) | 270 |
-| 漫剧 | 特效向 | [科幻机甲](prompts/漫剧/特效向/科幻机甲/) | 212 |
-| 漫剧 | 特效向 | [武侠打斗](prompts/漫剧/特效向/武侠打斗/) | 204 |
-| 漫剧 | 特效向 | [特效综合](prompts/漫剧/特效向/特效综合/) | 148 |
+| 漫剧 | 特效向 | [奇幻冒险](prompts/漫剧/特效向/奇幻冒险/) | 494 |
+| 漫剧 | 特效向 | [战斗大招](prompts/漫剧/特效向/战斗大招/) | 287 |
+| 漫剧 | 特效向 | [科幻机甲](prompts/漫剧/特效向/科幻机甲/) | 235 |
+| 漫剧 | 特效向 | [武侠打斗](prompts/漫剧/特效向/武侠打斗/) | 213 |
+| 漫剧 | 特效向 | [特效综合](prompts/漫剧/特效向/特效综合/) | 157 |
 | 漫剧 | 特效向 | [仙侠玄幻](prompts/漫剧/特效向/仙侠玄幻/) | 14 |
-| 漫剧 | 现实向 | [剧情短片](prompts/漫剧/现实向/剧情短片/) | 988 |
-| 漫剧 | 现实向 | [日常治愈](prompts/漫剧/现实向/日常治愈/) | 269 |
-| 漫剧 | 现实向 | [喜剧搞笑](prompts/漫剧/现实向/喜剧搞笑/) | 106 |
-| 漫剧 | 现实向 | [都市校园](prompts/漫剧/现实向/都市校园/) | 51 |
-| 漫剧 | 现实向 | [甜宠恋爱](prompts/漫剧/现实向/甜宠恋爱/) | 20 |
-| 漫剧 | 现实向 | [悬疑惊悚](prompts/漫剧/现实向/悬疑惊悚/) | 4 |
-| 真人 | 特效向 | [动作大片](prompts/真人/特效向/动作大片/) | 1087 |
-| 真人 | 特效向 | [奇幻怪兽](prompts/真人/特效向/奇幻怪兽/) | 802 |
-| 真人 | 特效向 | [科幻](prompts/真人/特效向/科幻/) | 680 |
-| 真人 | 特效向 | [武侠打斗](prompts/真人/特效向/武侠打斗/) | 566 |
-| 真人 | 特效向 | [超现实创意](prompts/真人/特效向/超现实创意/) | 280 |
-| 真人 | 特效向 | [恐怖灵异](prompts/真人/特效向/恐怖灵异/) | 208 |
-| 真人 | 特效向 | [特效综合](prompts/真人/特效向/特效综合/) | 127 |
-| 真人 | 特效向 | [古装仙侠玄幻](prompts/真人/特效向/古装仙侠玄幻/) | 99 |
-| 真人 | 现实向 | [剧情短片](prompts/真人/现实向/剧情短片/) | 2575 |
-| 真人 | 现实向 | [生活与vlog](prompts/真人/现实向/生活与vlog/) | 1210 |
-| 真人 | 现实向 | [时尚写真](prompts/真人/现实向/时尚写真/) | 457 |
-| 真人 | 现实向 | [运动](prompts/真人/现实向/运动/) | 439 |
-| 真人 | 现实向 | [音乐MV](prompts/真人/现实向/音乐MV/) | 289 |
-| 真人 | 现实向 | [年代怀旧](prompts/真人/现实向/年代怀旧/) | 271 |
-| 真人 | 现实向 | [情绪特写](prompts/真人/现实向/情绪特写/) | 184 |
-| 真人 | 现实向 | [喜剧整活](prompts/真人/现实向/喜剧整活/) | 172 |
-| 真人 | 现实向 | [甜宠恋爱](prompts/真人/现实向/甜宠恋爱/) | 138 |
-| 真人 | 现实向 | [都市剧情](prompts/真人/现实向/都市剧情/) | 84 |
-| 真人 | 现实向 | [悬疑犯罪](prompts/真人/现实向/悬疑犯罪/) | 70 |
-| 其他 | — | [广告带货](prompts/其他/广告带货/) | 721 |
-| 其他 | — | [风景空镜](prompts/其他/风景空镜/) | 256 |
-| 其他 | — | [动物萌宠](prompts/其他/动物萌宠/) | 196 |
-| 其他 | — | [动态图形与界面](prompts/其他/动态图形与界面/) | 92 |
-| 其他 | — | [美食](prompts/其他/美食/) | 41 |
+| 漫剧 | 现实向 | [剧情短片](prompts/漫剧/现实向/剧情短片/) | 1147 |
+| 漫剧 | 现实向 | [日常治愈](prompts/漫剧/现实向/日常治愈/) | 310 |
+| 漫剧 | 现实向 | [喜剧搞笑](prompts/漫剧/现实向/喜剧搞笑/) | 133 |
+| 漫剧 | 现实向 | [都市校园](prompts/漫剧/现实向/都市校园/) | 60 |
+| 漫剧 | 现实向 | [甜宠恋爱](prompts/漫剧/现实向/甜宠恋爱/) | 23 |
+| 漫剧 | 现实向 | [悬疑惊悚](prompts/漫剧/现实向/悬疑惊悚/) | 5 |
+| 真人 | 特效向 | [动作大片](prompts/真人/特效向/动作大片/) | 1159 |
+| 真人 | 特效向 | [奇幻怪兽](prompts/真人/特效向/奇幻怪兽/) | 932 |
+| 真人 | 特效向 | [科幻](prompts/真人/特效向/科幻/) | 794 |
+| 真人 | 特效向 | [武侠打斗](prompts/真人/特效向/武侠打斗/) | 681 |
+| 真人 | 特效向 | [超现实创意](prompts/真人/特效向/超现实创意/) | 319 |
+| 真人 | 特效向 | [恐怖灵异](prompts/真人/特效向/恐怖灵异/) | 260 |
+| 真人 | 特效向 | [特效综合](prompts/真人/特效向/特效综合/) | 143 |
+| 真人 | 特效向 | [古装仙侠玄幻](prompts/真人/特效向/古装仙侠玄幻/) | 120 |
+| 真人 | 现实向 | [剧情短片](prompts/真人/现实向/剧情短片/) | 3926 |
+| 真人 | 现实向 | [生活与vlog](prompts/真人/现实向/生活与vlog/) | 1456 |
+| 真人 | 现实向 | [时尚写真](prompts/真人/现实向/时尚写真/) | 535 |
+| 真人 | 现实向 | [运动](prompts/真人/现实向/运动/) | 465 |
+| 真人 | 现实向 | [音乐MV](prompts/真人/现实向/音乐MV/) | 363 |
+| 真人 | 现实向 | [年代怀旧](prompts/真人/现实向/年代怀旧/) | 309 |
+| 真人 | 现实向 | [情绪特写](prompts/真人/现实向/情绪特写/) | 246 |
+| 真人 | 现实向 | [喜剧整活](prompts/真人/现实向/喜剧整活/) | 221 |
+| 真人 | 现实向 | [甜宠恋爱](prompts/真人/现实向/甜宠恋爱/) | 175 |
+| 真人 | 现实向 | [都市剧情](prompts/真人/现实向/都市剧情/) | 101 |
+| 真人 | 现实向 | [悬疑犯罪](prompts/真人/现实向/悬疑犯罪/) | 87 |
+| 其他 | — | [广告带货](prompts/其他/广告带货/) | 943 |
+| 其他 | — | [风景空镜](prompts/其他/风景空镜/) | 277 |
+| 其他 | — | [动物萌宠](prompts/其他/动物萌宠/) | 235 |
+| 其他 | — | [动态图形与界面](prompts/其他/动态图形与界面/) | 131 |
+| 其他 | — | [美食](prompts/其他/美食/) | 47 |
 
 ### 漫剧画风（art_style）
 
 | 画风 | 条数 |
 |---|---|
-| 2D日漫 | 1151 |
-| 3D卡通 | 713 |
-| 未注明 | 466 |
-| 绘画风 | 211 |
-| 粘土定格 | 82 |
-| Q版 | 51 |
-| 水墨 | 25 |
+| 2D日漫 | 1246 |
+| 3D卡通 | 795 |
+| 未注明 | 546 |
+| 绘画风 | 239 |
+| 粘土定格 | 103 |
+| Q版 | 71 |
+| 水墨 | 30 |
 | 3D国漫 | 19 |
-| 像素 | 15 |
-| 美漫 | 11 |
+| 像素 | 17 |
+| 美漫 | 12 |
 
 ### 按语言（主版本）
 
 | 语言 | 条数 |
 |---|---|
-| English | 11741 |
-| 中文 | 1242 |
-| 日本語 | 745 |
-| Español | 24 |
-| 한국어 | 23 |
+| English | 14577 |
+| 中文 | 1513 |
+| 日本語 | 835 |
+| Español | 40 |
+| 한국어 | 25 |
 | Русский | 8 |
 | fr | 3 |
 | pt | 2 |
@@ -445,26 +461,26 @@ ai-video-prompt-hub/
 
 | 模型 | 条数 |
 |---|---|
-| Seedance 2.0 | 10733 |
-| Grok Imagine | 2432 |
-| Seedance（版本未注明） | 424 |
-| Seedance 2.5 | 94 |
-| Veo 3 | 30 |
+| Seedance 2.0 | 10966 |
+| Grok Imagine | 2861 |
+| Seedance 2.5 | 1585 |
+| MiniMax H3 | 619 |
+| Seedance（版本未注明） | 438 |
+| Wan 3.0 | 150 |
+| Muse Video | 119 |
+| unspecified | 91 |
+| Veo 3 | 36 |
 | Seedance（版本未注明）, Kling | 21 |
+| Kling 3 | 20 |
 | Seedance（版本未注明）, GPT Image | 15 |
-| unspecified | 10 |
-| Seedance（版本未注明）, Runway | 8 |
-| Seedance 2.5 / 2.0 | 7 |
-| Seedance（版本未注明）, Nano Banana | 6 |
-| Seedance（版本未注明）, Midjourney | 2 |
 
 ### 模板
 
 | 来源 | 模板数 |
 |---|---|
 | [LearnPrompt/awesome-seedance](https://github.com/LearnPrompt/awesome-seedance) | 54 |
-| [lixiaoxiao9888-create/manju-laoli-skill](https://github.com/lixiaoxiao9888-create/manju-laoli-skill) | 13 |
-| [HBAI-Ltd/Toonflow-app](https://github.com/HBAI-Ltd/Toonflow-app) | 2 |
+| [lixiaoxiao9888-create/manju-laoli-skill](https://github.com/lixiaoxiao9888-create/manju-laoli-skill) | 16 |
+| [HBAI-Ltd/Toonflow-app](https://github.com/HBAI-Ltd/Toonflow-app) | 3 |
 <!-- STATS:END -->
 
 **去重**：各来源之间有重复，判定方法如下：
@@ -546,7 +562,7 @@ Star 数为 2026-10-08 查询值。
 - [分镜提示词手册（AI 漫剧 / 真人剧）](docs/分镜提示词手册.md)
 - [Seedance 分镜提示词 Skill](docs/skill/SKILL.md)
 - [漫剧 / 漫画代码项目（仅链接）](tools/漫剧漫画代码项目.md)
-- [外部项目目录（322 个，只推荐 2026 年活跃的 279 个）](catalog/README.md) · [项目用途地图](docs/项目用途地图.md) · [方法论速查](catalog/methodology.md)
+- [外部项目目录（333 个，只推荐 2026 年活跃的 290 个）](catalog/README.md) · [项目用途地图](docs/项目用途地图.md) · [方法论速查](catalog/methodology.md)
 - [AI 导演 Skill](skills/ai-video-director/SKILL.md) · [路由器 router](router/README.md) · [AGENTS.md](AGENTS.md)
 - [手绘动画渲染器 animator](animator/README.md)
 - [视频生成层 videogen（三条路线 + 统一合成）](videogen/README.md)

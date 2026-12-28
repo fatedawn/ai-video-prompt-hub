@@ -1,10 +1,8 @@
 <!-- 本文件由 `node router/cli.mjs build-catalog` 从 catalog/registry.json 生成，请改 registry.json 后重新生成 -->
 
-# 外部项目目录（322 个，核验于 2026-10-09）
+# 外部项目目录（333 个，核验于 2026-10-09）
 
 这里聚合了做 AI 漫剧 / 手绘动画 / 代码动效 / 短剧方法论时值得用的开源项目，供人查阅，也供 AI Agent 通过 `node router/cli.mjs recommend` 自动挑选。
-
-> **本仓库工具**：扁平定妆图 → SVG 见 [`tools/flat2svg/`](../tools/flat2svg/README.md)（外部 [vtracer](https://github.com/visioncortex/vtracer)，MIT；与「静图动效」类目互补：先得到干净矢量，再交给白板/手绘引擎）。
 
 - 机器可读：[`registry.json`](registry.json)（字段说明见文件内 `vocab`）
 - 方法论总结（本仓库原创整理）：[`methodology.md`](methodology.md)
@@ -19,13 +17,13 @@
 | [AI 草图动画研究](03-AI%E8%8D%89%E5%9B%BE%E5%8A%A8%E7%94%BB%E7%A0%94%E7%A9%B6.md) | 1 + 6 历史 | 学术/实验方向：让孩子画的小人动起来、逐笔生成草图、从成品图反推绘画过程 |
 | [Remotion 生态](04-Remotion%E7%94%9F%E6%80%81.md) | 25 + 2 历史 | Remotion（用 React 写视频）及其官方 skills、模板、字幕组件，和基于它的中文口播/科普/数据视频 skill |
 | [代码动效引擎](05-%E4%BB%A3%E7%A0%81%E5%8A%A8%E6%95%88%E5%BC%95%E6%93%8E.md) | 18 + 5 历史 | Remotion 之外的代码动效引擎：Manim（数学）、Motion Canvas / Revideo（MIT）、HyperFrames（HTML→MP4）、Theatre.js、Lottie、Rive、FFCreator、editly 等 |
-| [视频 Agent 技能与系统](06-%E8%A7%86%E9%A2%91Agent%E6%8A%80%E8%83%BD.md) | 26 | 面向编程 Agent 的视频制作技能与系统：项目发布片、带货、剪映自动化、口播剪辑、数字人、合规审核等 |
-| [漫剧·短剧方法论 Skill](07-%E6%BC%AB%E5%89%A7%E7%9F%AD%E5%89%A7%E6%96%B9%E6%B3%95%E8%AE%BA.md) | 29 | 漫剧/短剧的方法论 Skill：小说改编、编剧结构、分镜拆解、角色一致性、Seedance/可灵/H3 提示词写法、打戏与情绪表演 |
+| [视频 Agent 技能与系统](06-%E8%A7%86%E9%A2%91Agent%E6%8A%80%E8%83%BD.md) | 29 | 面向编程 Agent 的视频制作技能与系统：项目发布片、带货、剪映自动化、口播剪辑、数字人、合规审核等 |
+| [漫剧·短剧方法论 Skill](07-%E6%BC%AB%E5%89%A7%E7%9F%AD%E5%89%A7%E6%96%B9%E6%B3%95%E8%AE%BA.md) | 30 | 漫剧/短剧的方法论 Skill：小说改编、编剧结构、分镜拆解、角色一致性、Seedance/可灵/H3 提示词写法、打戏与情绪表演 |
 | [端到端短剧/短视频平台](08-%E7%AB%AF%E5%88%B0%E7%AB%AF%E5%B9%B3%E5%8F%B0.md) | 18 + 2 历史 | 端到端短剧/短视频平台（多为需要模型 API 或 GPU 的完整应用） |
 | [剪辑·切条·字幕](09-%E5%89%AA%E8%BE%91%E4%B8%8E%E5%88%87%E6%9D%A1.md) | 8 | 把成片剪开、加字幕、出草稿、做短视频切片的开源工具 |
 | [开源视频模型](10-%E5%BC%80%E6%BA%90%E8%A7%86%E9%A2%91%E6%A8%A1%E5%9E%8B.md) | 24 + 2 历史 | 可以在自己显卡上跑的开源视频生成模型（权重许可单独写在备注里） |
-| [视频 MCP](11-%E8%A7%86%E9%A2%91MCP.md) | 7 + 1 历史 | 和视频生成、配音、工作流相关的 MCP 服务器，以及 mcp.film 这个「MCP 目录」本身（我们不内置它的数据） |
-| [提示词库资源](12-%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%BA%93%E8%B5%84%E6%BA%90.md) | 5 + 1 历史 | 别人维护的提示词库，作为资源链接放在这里 |
+| [视频 MCP](11-%E8%A7%86%E9%A2%91MCP.md) | 8 + 1 历史 | 和视频生成、配音、工作流相关的 MCP 服务器，以及 mcp.film 这个「MCP 目录」本身（我们不内置它的数据） |
+| [提示词库资源](12-%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%BA%93%E8%B5%84%E6%BA%90.md) | 11 + 1 历史 | 别人维护的提示词库，作为资源链接放在这里 |
 | [静图动效（2.5D 视差 · Ken Burns · 动态照片）](13-%E9%9D%99%E5%9B%BE%E5%8A%A8%E6%95%88.md) | 5 + 3 历史 | 让一张静图动起来、但不需要视频模型的项目：深度估计、2.5D 视差、3D Ken Burns、动态照片（cinemagraph） |
 | [补帧放大（插帧 · 超分）](14-%E8%A1%A5%E5%B8%A7%E6%94%BE%E5%A4%A7.md) | 5 + 3 历史 | 补帧（16fps → 30/60fps）和超分（480p → 1080p）工具 |
 | [幻灯片 · PPT 式科普成片](15-%E5%B9%BB%E7%81%AF%E7%89%87PPT%E5%BC%8F%E7%A7%91%E6%99%AE.md) | 37 + 5 历史 | 「PPT 式科普」：Markdown/HTML 幻灯片框架、AI 做 PPT、PPT 转讲解视频、论文转视频 |
@@ -47,7 +45,7 @@
 | [remotion-dev/skills](https://github.com/remotion-dev/skills) | 4925 | 2026-10-07 | NONE ⚠️无许可证<br><sub>仓库未附 LICENSE 文件（默认保留所有权利）；官方用法是 npx skills add 安装，不要复制进本仓库</sub> | Remotion 官方 Agent Skills（remotion-best-practices 等），供 Claude Code/Codex/Cursor 写 Remotion 工程 | 让 Agent 写 Remotion | 官方维护的 Remotion 最佳实践 skill | — | 路线③ 代码动效：agent 写 Remotion 前先装；仓库未附 LICENSE 文件 | C-code-motion | 免费CPU/Agent额度 | 英文 |
 | [HKUSTDial/DataMagic](https://github.com/HKUSTDial/DataMagic) | 298 | 2026-10-09 | MIT | 139 张动态图表/数据故事配方卡，上传表格→带旁白的数据动画视频（IEEE VIS 2026） | 数据故事 / 图表；知识科普 / 口播讲解 | 139 张动态图表/数据故事配方卡，上传表格→带旁白的数据动画视频（IEEE VIS 2026）（免费 CPU 可跑、中文原生） | — | 路线③ 代码动效：数据/财报/排行类选题首选 | C-code-motion | 免费CPU/Agent额度 | 中文 |
 | [latent-spaces/brag](https://github.com/latent-spaces/brag) | 14453 | 2026-10-06 | MIT | /brag：把你刚做的项目一条命令变成带音乐、动效和分享文案的发布短片 | GitHub 仓库推荐；自己项目的发布短片 | 一条命令把刚做完的项目变成带配乐和分享文案的发布片 | — | 路线③ 代码动效：GitHub 项目推荐（天机）的现成「项目→发布片」方案 | C-code-motion | 免费CPU/Agent额度 | 英文 |
-| [eternityspring/shuohao-skills](https://github.com/eternityspring/shuohao-skills) | 4280 | 2026-10-08 | Apache-2.0 | AI 短剧 skill 集：小说→改编大纲五件套→角色设定集→场景道具设定→剧本→分镜，质量门脚本检查 | 小说改编短剧；分集剧本 | 改编五件套 + 质量门脚本，流程最规范 | port：tools/shuohao-export、skills/character-refs、skills/novel-outline、videogen gates、methodology §11 | 本仓库已吸收导出/质量门/大纲与角色参考图 skill；见 tools/shuohao-export/README.md | M-method | Agent额度 | 中文 |
+| [eternityspring/shuohao-skills](https://github.com/eternityspring/shuohao-skills) | 4280 | 2026-10-08 | Apache-2.0 | AI 短剧 skill 集：小说→改编大纲五件套→角色设定集→场景道具设定→剧本→分镜，质量门脚本检查 | 小说改编短剧；分集剧本 | 改编五件套 + 质量门脚本，流程最规范 | **移植**：H3/Seedance 投产导出 + 质量门子集；character-refs / novel-outline 全量 skill；方法论：角色三档、空景无人、冷开场前 3 拍（tools/shuohao-export/ · skills/character-refs/ · skills/novel-outline/ · videogen/lib/gates.mjs · catalog/methodology.md §11） | 本仓库已吸收：skills/novel-outline（改编大纲）、skills/character-refs（真出角色参考图，BYO 后端）、tools/shuohao-export（从 videogen shots.json 或 storyboard.json 导出 H3/Seedance 投产包）、videogen validate / MCP lint 质量门子集；方法论见 catalog/methodology.md §11。原仓库其余 skill 仍可作外部参考；分镜 Markdown 主路径不变。 | M-method | Agent额度 | 中文 |
 | [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills) | 2637 | 2026-10-03 | MIT | 11 个短剧/漫剧 skill：原著分析→分集剧本→视觉设定→图片提示词与分镜→视频提示词→生产→剪辑→审查，五份 Markdown 即创作事实 | 漫剧 / 短剧全流程 | 11 个 skill 覆盖原著分析到审查 | — | 方法论 skill：「每集五份 Markdown」组织法可直接映射到 videogen 的分镜输入 | M-method B-videogen | Agent额度/API key | 中文 |
 | [xianyu110/ecommerce-video-skills](https://github.com/xianyu110/ecommerce-video-skills) | 59 | 2026-10-05 | MIT | 电商短视频 skills：3 秒钩子、卖点分镜、图生视频提示词、配音字幕花字、ffmpeg 本地成片、多平台导出 | 电商详情 / 带货；产品带货 / 种草；广告片 | 电商短视频 skills：3 秒钩子、卖点分镜、图生视频提示词、配音字幕花字、ffmpeg 本地成片、多平台导出（免费 CPU 可跑、中文原生） | — | 路线② videogen：产品带货零成本起步方案 | B-videogen E-edit | 免费CPU/Agent额度 | 中文 |
 | [luoluoluo22/jianying-editor-skill](https://github.com/luoluoluo22/jianying-editor-skill) | 3832 | 2026-09-11 | MIT<br><sub>MIT；内含 Apache-2.0 的 pyJianYingDraft 等第三方组件</sub> | 让 Agent 自动操作剪映：写文案、配音、字幕、选乐、特效到导出草稿 | 口播 / vlog 剪辑；要交付剪映草稿 | 直接驱动剪映，产物是可继续手改的草稿 | — | 剪辑后期：成片最后一公里：把 animator/videogen 产物导入剪映精修；含 Apache-2.0 第三方组件 | E-edit | 免费CPU/Agent额度 | 中文 |
@@ -58,6 +56,6 @@
 - **只收 2026 年活跃项目**：最后推送早于 2026-01-01 或已归档的标为 stale（当前 43 个），只在各分类页尾的「历史 / 不再推荐」里列出，router 推荐与 MCP 搜索默认排除（`include_stale` 可查）。截止日期只在 `catalog/registry.json` 的 `freshness.cutoff` 一处配置（规则见 `catalog/tools/freshness.py`），每周工作流自动重算。
 - 每个条目都实时调用 GitHub API 核验过存在性、★、最后推送时间；许可证读的是仓库 LICENSE 原文（GitHub 显示 NOASSERTION 的也逐个读了原文）。
 - **只放链接和本仓库自写的一句话简介**，不复制任何第三方代码、提示词或文档。
-- 许可证分布：宽松 254 · 传染性(GPL/AGPL) 18 · 非商用 11 · 有条件(Remotion License) 13 · 无许可证 26。非商用和无许可证的仍然列出（方便了解生态），但 router 默认降权，加 `--commercial` 会直接排除。
+- 许可证分布：宽松 261 · 传染性(GPL/AGPL) 18 · 非商用 11 · 有条件(Remotion License) 17 · 无许可证 26。非商用和无许可证的仍然列出（方便了解生态），但 router 默认降权，加 `--commercial` 会直接排除。
 - 刷新 ★/日期/许可证/活跃状态：`python3 catalog/tools/refresh_registry.py`（需要已登录的 gh CLI），再 `python3 catalog/tools/usefor.py` 补齐用途字段；改完 registry.json 后运行 `node router/cli.mjs build-catalog` 重新生成这些页面和 docs/项目用途地图.md。
 - 发现错误或希望下架：开 issue 说明即可，按仓库「合规与下架」流程处理。

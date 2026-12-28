@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { rankPromptRecords, styleChoices, listRegistry } from '../src/discovery.mjs';
+const rows=[{id:'a',title:'Generic',prompt:'cinematic product sunset',medium:'真人',model:'Veo',source_repo:'x/y'},{id:'b',title:'电影级产品广告 cinematic product',prompt:'smooth camera',medium:'真人',model:'Kling',source_repo:'x/z'},{id:'c',title:'电影级产品广告',prompt:'SHOULD NOT BE INDEXED',access:'link-only',medium:'真人',model:'Kling',source_repo:'x/z'}];
+test('ranks title over body, filters source/model and stable pagination',()=>{
+ const r=rankPromptRecords(rows,{query:'cinematic product',limit:1});assert.equal(r.rows[0].p.id,'b');assert.equal(r.total,2);assert.equal(r.next_cursor,'1');assert.equal(rankPromptRecords(rows,{query:'cinematic product',limit:1,cursor:'1'}).rows[0].p.id,'a');assert.deepEqual(rankPromptRecords(rows,{model:'Kling',source_repo:'x/z'}).rows.map(x=>x.p.id),['b']);
+});
+test('link-only metadata eligible explicitly but never index body',()=>{assert.equal(rankPromptRecords(rows,{query:'SHOULD NOT BE INDEXED',include_link_only:true}).total,0);assert.equal(rankPromptRecords(rows,{access:'link-only'}).rows[0].p.id,'c');assert.equal(rankPromptRecords(rows,{query:'电影级产品广告',include_link_only:true}).total,2);});
+test('style choice supports content and explicit override',()=>{const reg={styles:[{id:'real',label:'写实',aliases:['写实','真人'],medium:['真人'],routes:['B']},{id:'paint',label:'水墨',aliases:['水墨','国风'],medium:['漫剧'],routes:['A','B']}]};assert.equal(styleChoices(reg,{content:'水墨国风',medium:'漫剧'}).choices[0].id,'paint');assert.equal(styleChoices(reg,{content:'水墨国风',preferred_style:'real'}).choices[0].id,'real');assert.equal(styleChoices(reg,{content:'某个题材'}).requires_confirmation,true);});
+test('source registry filters and does not execute sources',()=>{const reg={schema_version:1,checked_at:'x',sources:[{repo:'foo/bar',kind:'prompt-data',models:['Kling'],tags:['anime']},{repo:'other/skill',kind:'agent-skill',models:['Veo']}],styles:[]};assert.equal(listRegistry(reg,{model:'Kling'}).sources[0].repo,'foo/bar');assert.equal(listRegistry(reg,{kind:'agent-skill'}).total,1);});

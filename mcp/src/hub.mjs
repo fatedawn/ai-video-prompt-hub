@@ -12,12 +12,13 @@ import { buildStoryboard, indexOf } from '../../stills2video/lib/storyboard.mjs'
 import { findRecipe, loadRecipes } from '../../stills2video/lib/recipes.mjs';
 import { resolveShot } from '../../stills2video/lib/plan.mjs';
 import { tierOf, TIERS, selectBackend } from '../../stills2video/lib/hardware.mjs';
+import { rankPromptRecords, readAgentRegistry, listRegistry, styleChoices } from './discovery.mjs';
 
 let version = 'unknown';
 try { version = execSync('git rev-parse --short HEAD', { cwd: ROOT, encoding: 'utf8' }).trim(); } catch { /* snapshot without git */ }
 
 export function dataVersion() {
-  return { commit: version, root: ROOT, checked_at: loadData({ prompts: false }).registry.checked_at };
+  return { commit: version, root: ROOT, checked_at: loadData({ prompts: false }).registry.checked_at, agent_registry_checked_at: readAgentRegistry(ROOT).checked_at };
 }
 
 function readJSONL(file) {
@@ -73,6 +74,7 @@ export function publicPrompt(p, { includeVariants = false } = {}) {
     audit_reason: p.audit_reason || null,
     output_status: p.output_status || null,
     verification: p.verification || null,
+    duration_s:p.duration_s??null,aspect:p.aspect??null,generation_mode:p.generation_mode??null,upstream_output_status:p.upstream_output_status??null,
     path: p.path,
     attribution: attribution(p),
     attribution_text: attributionText(p),
@@ -83,36 +85,41 @@ export function publicPrompt(p, { includeVariants = false } = {}) {
 }
 
 export function searchPrompts(q) {
-  const all = allPrompts();
-  const query = (q.query || '').toLowerCase();
-  const limit = Math.min(q.limit ?? 10, 50);
-  const offset = Math.max(0, Number(q.cursor || 0) || 0);
-  const hits = [];
-  for (const p of all) {
-    if (!q.include_link_only && p.access === 'link-only') continue;
-    if (q.medium && p.medium !== q.medium) continue;
-    if (q.direction && p.direction !== q.direction) continue;
-    if (q.genre && !(p.genre || '').includes(q.genre)) continue;
-    if (q.art_style && (p.art_style || '') !== q.art_style) continue;
-    if (q.model && !(p.model || '').toLowerCase().includes(String(q.model).toLowerCase())) continue;
-    if (q.language && p.language !== q.language) continue;
-    if (query) {
-      const blob = `${p.title || ''} ${p.title_en || ''} ${p.genre || ''} ${p.model || ''} ${p.prompt || ''}`.toLowerCase();
-      if (!blob.includes(query)) continue;
-    }
-    hits.push(p);
-  }
-  const page = hits.slice(offset, offset + limit);
-  return {
-    hits: page.map((p) => ({
-      id: p.id, title: p.title, medium: p.medium, direction: p.direction || null, genre: p.genre,
-      model: p.model || null, language: p.language, access: p.access || 'full',
-      snippet: p.access === 'link-only' ? null : String(p.prompt || '').slice(0, 200),
-      attribution: { license: p.license, source_repo: p.source_repo, original_author: p.original_author || null },
-    })),
-    total: hits.length,
-    next_cursor: offset + limit < hits.length ? String(offset + limit) : null,
-  };
+  const result = rankPromptRecords(allPrompts(), q);
+  return {hits: result.rows.map(({p,score,matched,link})=>({
+    id:p.id,title:p.title,medium:p.medium,direction:p.direction||null,genre:p.genre,art_style:p.art_style||null,
+    model:p.model||null,language:p.language,access:link?'link-only':(p.access||'full'),
+    snippet:link?null:String(p.prompt||'').slice(0,200),relevance:score,matched_terms:matched,
+    source_sync:p.source_sync||null,output_status:p.output_status||null,upstream_output_status:p.upstream_output_status||null,duration_s:p.duration_s??null,aspect:p.aspect??null,generation_mode:p.generation_mode??null,
+    attribution:{license:p.license,source_repo:p.source_repo,original_author:p.original_author||null},
+  })),total:result.total,next_cursor:result.next_cursor};
+}
+export function agentRegistry(args={}) { return listRegistry(readAgentRegistry(ROOT),args); }
+export function chooseStyle(args={}) {
+  const p=args.prompt_id?promptById(args.prompt_id):null;
+  if(args.prompt_id&&!p)return {error:'prompt not found',id:args.prompt_id};
+  const safeText=p?`${p.title||''} ${p.genre||''} ${p.art_style||''} ${p.access==='link-only'?'':p.prompt||''}`:'';
+  return styleChoices(readAgentRegistry(ROOT),{...args,medium:args.medium||p?.medium,content:`${args.content||''} ${safeText}`});
+}
+export function agentVideoPlan(args={}) {
+  const p=args.prompt_id?promptById(args.prompt_id):null;
+  if(args.prompt_id&&!p)return {error:'prompt not found',id:args.prompt_id};
+  const topic=(args.content||p?.title||'').trim();if(!topic)return {error:'provide content or prompt_id'};
+  const medium=args.medium||p?.medium;
+  // Existing router owns production constraints and remains read-only. Models are references, not capability/price verification.
+  const plan=pipeline({...args,topic,medium,style:args.preferred_style||args.style,budget:args.budget||'free-cpu'});
+  const styles=chooseStyle({...args,content:topic,medium,route:plan.route.primary});
+  const registry=readAgentRegistry(ROOT);const preferred=args.preferred_model||p?.model;
+  const models=[...new Set(styles.choices.flatMap(s=>s.model_families))];
+  const lower=topic.normalize('NFKC').toLowerCase();
+  const matchingSources=registry.sources.filter(s=>s.availability==='pulled').map(s=>{
+    const modelHits=(s.models||[]).filter(m=>preferred?m.toLowerCase().includes(preferred.toLowerCase())||preferred.toLowerCase().includes(m.toLowerCase()):models.some(x=>m.toLowerCase().includes(x.toLowerCase())));
+    const tagHits=(s.tags||[]).filter(t=>t.length>1&&(lower.includes(t.toLowerCase())||styles.choices.some(c=>c.aliases.some(a=>a.toLowerCase()===t.toLowerCase()))));
+    const score=modelHits.length*3+tagHits.length*5+(s.kind==='agent-skill'&&tagHits.length?2:0);
+    return {...s,match_score:score,matched_models:modelHits,matched_tags:tagHits};
+  }).filter(s=>s.match_score>0).sort((a,b)=>b.match_score-a.match_score||a.repo.localeCompare(b.repo)).slice(0,8);
+  const refs=searchPrompts({query:topic,medium,model:args.preferred_model,limit:Math.max(1,Math.min(10,args.limit||5)),include_link_only:!!args.include_link_only});
+  return {read_only:true,topic,source_prompt_id:p?.id||null,route:plan.route,inputs:plan.inputs,styles,model_candidates:args.budget==='free-cpu'||!args.budget?[]:preferred?[preferred,...models.filter(m=>m!==preferred)]:models,model_note:'参考候选，不表示 API 可用、价格已验证或已获生成授权。free-cpu 不推荐付费生成模型；可通过明确预算改选。',prompt_matches:refs,router_prompt_matches:plan.prompts,templates:plan.templates,source_candidates:matchingSources,steps:plan.steps,warnings:[...plan.warnings,...(!args.budget?['未指定预算，采用 free-cpu 保守方案']:[])],compliance:plan.compliance};
 }
 
 export function templates() {

@@ -1,0 +1,48 @@
+Licensing by path for this repository.
+LICENSE holds the CC BY 4.0 legal code for prompts, data and docs. LICENSE-CODE holds the MIT
+License for the code. The original by-path terms follow, unchanged.
+
+This repository uses two licenses.
+
+1. Prompts, data and reference text: everything under data/, prompts/ and references/,
+   and the prompt texts quoted in README.md and SKILL.md, are licensed under the
+   Creative Commons Attribution 4.0 International License (CC BY 4.0).
+   Attribution: "UniqAI, https://github.com/uniqaiapp/awesome-ai-video-prompts".
+   Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+2. Code: everything under scripts/, tests/ and .github/, plus SKILL.md, AGENTS.md and the
+   adapter files, is licensed under the MIT License below.
+
+----------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 UniqAI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------------------------------------------
+
+Creative Commons Attribution 4.0 International (summary; the legal code at the
+URL above governs)
+
+You are free to share and adapt the material for any purpose, including
+commercially, under these terms: give appropriate credit (the attribution
+line above), provide a link to the license, and indicate if changes were made.
+No additional restrictions may be applied.

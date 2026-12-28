@@ -14,7 +14,7 @@ function ok(data) {
 }
 
 export function factory() {
-  const s = new McpServer({ name: 'ai-video-prompt-hub', version: '0.2.0' });
+  const s = new McpServer({ name: 'ai-video-prompt-hub', version: '0.3.0' });
   const tool = (name, description, schema, fn) => s.registerTool(name, { description, inputSchema: schema, annotations: RO }, async (args) => ok(await fn(args)));
 
   tool('recommend_video_pipeline', '按题材从本仓库路由一条只读制作方案（路线、提示词 id、模板、画风、外部项目链接、命令）。不调用任何生成 API。',
@@ -70,9 +70,22 @@ export function factory() {
       model: z.string().optional(),
       language: z.string().optional(),
       include_link_only: z.boolean().optional(),
-      limit: z.number().int().max(50).optional(),
+      source_repo: z.string().optional(),
+      aspect: z.string().optional(),
+      generation_mode: z.string().optional(),
+      duration_s_max: z.number().positive().optional(),
+      access: z.enum(['full','link-only']).optional(),
+      sort: z.enum(['relevance','recent','id']).optional(),
+      limit: z.number().int().min(1).max(50).optional(),
       cursor: z.string().optional(),
     }), (a) => hub.searchPrompts(a));
+
+  tool('list_agent_registry', '查看已核验的上游、Agent skill、模型族及可选视频风格注册；仅返回本地索引和链接，不执行外部工具。',
+    z.object({query:z.string().optional(),kind:z.string().optional(),model:z.string().optional(),limit:z.number().int().min(1).max(50).optional()}), (a)=>hub.agentRegistry(a));
+  tool('choose_video_style', '从内容或提示词 ID 自主选择风格，返回多种可解释候选；支持用户覆盖偏好；不生成视频。',
+    z.object({content:z.string().max(12000).optional(),prompt_id:z.string().optional(),preferred_style:z.string().optional(),medium:z.enum(['漫剧','真人','其他']).optional(),route:z.string().optional(),limit:z.number().int().min(1).max(8).optional()}), (a)=>hub.chooseStyle(a));
+  tool('select_agent_video_plan', '单次选型：内容或提示词 ID → 路线/风格候选/模型参考/匹配提示词 ID/模板/来源/下一步。不执行生成、付费或联网服务。',
+    z.object({content:z.string().max(12000).optional(),prompt_id:z.string().optional(),preferred_style:z.string().optional(),preferred_model:z.string().optional(),medium:z.enum(['漫剧','真人','其他']).optional(),direction:z.enum(['现实向','特效向']).optional(),budget:z.enum(['free-cpu','gpu','api-key','web-manual']).optional(),duration_s:z.number().positive().optional(),aspect:z.enum(['9:16','16:9','1:1']).optional(),assets:z.array(z.enum(['character','product','footage','images'])).optional(),vram_gb:z.number().min(0).max(512).optional(),commercial:z.boolean().optional(),include_link_only:z.boolean().optional(),limit:z.number().int().min(1).max(10).optional()}), (a)=>hub.agentVideoPlan(a));
 
   tool('get_video_prompt', '按 id 取一条提示词。仅链接条目的 prompt 恒为 null，只给 read_at 与署名。',
     z.object({ id: z.string(), include_variants: z.boolean().optional() }), (a) => {
