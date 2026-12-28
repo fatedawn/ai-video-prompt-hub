@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "engine": "three.js + react-three-fiber + @remotion/three",
+  "license_note": "Original scene code Apache-2.0; Remotion dependency has separate license terms (https://www.remotion.dev/license). Rendering requires Chromium WebGL/ANGLE or a compatible GPU; no API key.",
+  "templates": [
+    {"id":"orbital-core","label":"三维星球·轨道粒子","composition":"OrbitalCore","aliases":["three.js","threejs","三维动画","3d动画","真实3d","星球","轨道","宇宙飞行","粒子","webgl","科幻飞行","太空飞行","planet","orbit","space flight","3d particles"],"description":"全三维球体、环轨、空间粒子与连续摄影机运动","default_duration_s":8,"palette":"cyan","aspect":"16:9"},
+    {"id":"product-reveal","label":"三维产品·旋转光影","composition":"ProductReveal","aliases":["产品旋转","产品三维","三维产品","3d产品","3d 产品","三维展示","3d展示","产品建模","产品光影","product turntable","3d product","product reveal"],"description":"原创抽象香水瓶几何体、材质光影、旋转镜头和展示台；不重建真实品牌产品","default_duration_s":8,"palette":"amber","aspect":"16:9"}
+  ]
+}

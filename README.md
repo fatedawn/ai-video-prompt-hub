@@ -568,3 +568,7 @@ Star 数为 2026-10-08 查询值。
 - [视频生成层 videogen（三条路线 + 统一合成）](videogen/README.md)
 - [静图成片 stills2video](stills2video/README.md) · [PPT 式科普 slides2video](slides2video/README.md)
 - [贡献指南（添加提示词 / 内容审核）](CONTRIBUTING.md) · [安全说明](SECURITY.md) · [版权与许可详细说明](NOTICE.md)
+
+## 真实 Three.js 3D 程序动画（路线③）
+
+[`motion3d/`](motion3d/README.md) 提供可执行 Three.js + Remotion 3D 模板，Agent 可用 MCP `list_motion3d_templates` / `get_motion3d_plan` 获取参数化场景，或由 `select_agent_video_plan` 自动选型。原生三维几何、光影、空间粒子和连续镜头，以逐帧方式输出 MP4；无需视频模型 API。WebGL 环境及 Remotion 商业许可须独立确认。

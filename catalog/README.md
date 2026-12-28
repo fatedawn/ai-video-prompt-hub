@@ -1,6 +1,6 @@
 <!-- 本文件由 `node router/cli.mjs build-catalog` 从 catalog/registry.json 生成，请改 registry.json 后重新生成 -->
 
-# 外部项目目录（333 个，核验于 2026-10-09）
+# 外部项目目录（336 个，核验于 2026-10-09）
 
 这里聚合了做 AI 漫剧 / 手绘动画 / 代码动效 / 短剧方法论时值得用的开源项目，供人查阅，也供 AI Agent 通过 `node router/cli.mjs recommend` 自动挑选。
 
@@ -15,8 +15,8 @@
 | [手绘·白板·火柴人](01-%E6%89%8B%E7%BB%98%E7%99%BD%E6%9D%BF%E7%81%AB%E6%9F%B4%E4%BA%BA.md) | 39 | 「一支笔画一个小人」这一类：白板逐笔、火柴人、手绘日记漫画、绘本揭示 |
 | [笔画与手绘风组件](02-%E7%AC%94%E7%94%BB%E4%B8%8E%E6%89%8B%E7%BB%98%E9%A3%8E%E7%BB%84%E4%BB%B6.md) | 6 + 5 历史 | 可以直接嵌进 Remotion / HyperFrames / 网页的底层组件：SVG 描边、汉字笔顺、手绘风图形、手绘标注、Excalidraw 动画化 |
 | [AI 草图动画研究](03-AI%E8%8D%89%E5%9B%BE%E5%8A%A8%E7%94%BB%E7%A0%94%E7%A9%B6.md) | 1 + 6 历史 | 学术/实验方向：让孩子画的小人动起来、逐笔生成草图、从成品图反推绘画过程 |
-| [Remotion 生态](04-Remotion%E7%94%9F%E6%80%81.md) | 25 + 2 历史 | Remotion（用 React 写视频）及其官方 skills、模板、字幕组件，和基于它的中文口播/科普/数据视频 skill |
-| [代码动效引擎](05-%E4%BB%A3%E7%A0%81%E5%8A%A8%E6%95%88%E5%BC%95%E6%93%8E.md) | 18 + 5 历史 | Remotion 之外的代码动效引擎：Manim（数学）、Motion Canvas / Revideo（MIT）、HyperFrames（HTML→MP4）、Theatre.js、Lottie、Rive、FFCreator、editly 等 |
+| [Remotion 生态](04-Remotion%E7%94%9F%E6%80%81.md) | 27 + 2 历史 | Remotion（用 React 写视频）及其官方 skills、模板、字幕组件，和基于它的中文口播/科普/数据视频 skill |
+| [代码动效引擎](05-%E4%BB%A3%E7%A0%81%E5%8A%A8%E6%95%88%E5%BC%95%E6%93%8E.md) | 19 + 5 历史 | Remotion 之外的代码动效引擎：Manim（数学）、Motion Canvas / Revideo（MIT）、HyperFrames（HTML→MP4）、Theatre.js、Lottie、Rive、FFCreator、editly 等 |
 | [视频 Agent 技能与系统](06-%E8%A7%86%E9%A2%91Agent%E6%8A%80%E8%83%BD.md) | 29 | 面向编程 Agent 的视频制作技能与系统：项目发布片、带货、剪映自动化、口播剪辑、数字人、合规审核等 |
 | [漫剧·短剧方法论 Skill](07-%E6%BC%AB%E5%89%A7%E7%9F%AD%E5%89%A7%E6%96%B9%E6%B3%95%E8%AE%BA.md) | 30 | 漫剧/短剧的方法论 Skill：小说改编、编剧结构、分镜拆解、角色一致性、Seedance/可灵/H3 提示词写法、打戏与情绪表演 |
 | [端到端短剧/短视频平台](08-%E7%AB%AF%E5%88%B0%E7%AB%AF%E5%B9%B3%E5%8F%B0.md) | 18 + 2 历史 | 端到端短剧/短视频平台（多为需要模型 API 或 GPU 的完整应用） |
@@ -56,6 +56,6 @@
 - **只收 2026 年活跃项目**：最后推送早于 2026-01-01 或已归档的标为 stale（当前 43 个），只在各分类页尾的「历史 / 不再推荐」里列出，router 推荐与 MCP 搜索默认排除（`include_stale` 可查）。截止日期只在 `catalog/registry.json` 的 `freshness.cutoff` 一处配置（规则见 `catalog/tools/freshness.py`），每周工作流自动重算。
 - 每个条目都实时调用 GitHub API 核验过存在性、★、最后推送时间；许可证读的是仓库 LICENSE 原文（GitHub 显示 NOASSERTION 的也逐个读了原文）。
 - **只放链接和本仓库自写的一句话简介**，不复制任何第三方代码、提示词或文档。
-- 许可证分布：宽松 261 · 传染性(GPL/AGPL) 18 · 非商用 11 · 有条件(Remotion License) 17 · 无许可证 26。非商用和无许可证的仍然列出（方便了解生态），但 router 默认降权，加 `--commercial` 会直接排除。
+- 许可证分布：宽松 264 · 传染性(GPL/AGPL) 18 · 非商用 11 · 有条件(Remotion License) 17 · 无许可证 26。非商用和无许可证的仍然列出（方便了解生态），但 router 默认降权，加 `--commercial` 会直接排除。
 - 刷新 ★/日期/许可证/活跃状态：`python3 catalog/tools/refresh_registry.py`（需要已登录的 gh CLI），再 `python3 catalog/tools/usefor.py` 补齐用途字段；改完 registry.json 后运行 `node router/cli.mjs build-catalog` 重新生成这些页面和 docs/项目用途地图.md。
 - 发现错误或希望下架：开 issue 说明即可，按仓库「合规与下架」流程处理。

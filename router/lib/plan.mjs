@@ -2,6 +2,7 @@
 import { SCENARIOS, GENERIC, MODIFIERS, MEDIUM_HINTS, DIRECTION_HINTS, ROUTES, BUDGETS, STILLS_KW } from './profiles.mjs';
 import { TIERS, tierOf } from '../../stills2video/lib/hardware.mjs';
 import { grams, overlap, norm, slug } from './text.mjs';
+import { selectMotion3d } from '../../motion3d/plan.mjs';
 
 // Well-known copyrighted characters/franchises: prompts naming them are pushed down (we recommend original characters).
 // Kept in step with the copyrighted-character rules in scripts/audit.py (those prompts are link-only anyway; this also
@@ -324,6 +325,10 @@ function commandsFor(route, ctx) {
     ];
   }
   if (route === 'C') {
+    if (ctx.motion3d) return [
+      {title:'安装锁定的 3D 渲染器',cmds:[ctx.motion3d.setup_command],note:ctx.motion3d.license_note},
+      {title:'确认可编辑 3D 镜头参数',cmds:[`mkdir -p ${W}`,`node motion3d/cli.mjs plan --template ${ctx.motion3d.template} --duration ${ctx.motion3d.spec.duration_s} --aspect ${ctx.motion3d.spec.aspect} --spec ${W}/scene.json`],note:'先创建工作目录；每个镜头独立可复现。'},
+      {title:'逐帧渲染 3D 视频',cmds:[`node motion3d/cli.mjs render --spec ${W}/scene.json --out ${W}/motion.mp4`],note:'需要可用 Chromium/WebGL；不调用付费生成 API。'}];
     if (c.scenario.id === 'math') return [
       { title: '安装 Manim + agent skill', cmds: ['pip install manim manim-voiceover', 'npx skills add adithya-s-k/manim_skill'], note: 'Manim 社区版 MIT；需要 FFmpeg，公式需 LaTeX' },
       { title: '让 agent 写场景并渲染', cmds: [`mkdir -p ${W} && manim -qh ${W}/scene.py MainScene`] },
@@ -348,8 +353,9 @@ export function recommend(data, topic, opts = {}) {
   if (!BUDGETS[opts.budget]) throw new Error(`--budget 只能是 ${Object.keys(BUDGETS).join(' | ')}`);
   opts.assets = [].concat(opts.assets || []).flatMap((a) => String(a).split(',')).filter(Boolean);
   const c = classify(topic, opts);
-  const aspect = opts.aspect || c.scenario.aspect;
+  let aspect = opts.aspect || c.scenario.aspect;
   const route = decideRoute(c, opts);
+  const motion3d = selectMotion3d(topic, {preferred_style:opts.style,aspect:opts.aspect,duration:opts.duration});
   const stills = stillsPlan(topic, opts, route);
   if (stills?.explicit) {
     if (route.primary !== 'S') route.secondary.unshift(route.primary);
@@ -360,13 +366,19 @@ export function recommend(data, topic, opts = {}) {
     route.secondary.splice(route.secondary.indexOf('D') >= 0 ? route.secondary.indexOf('D') : route.secondary.length, 0, 'S');
     route.why.push(...stills.why);
   }
+  if (motion3d && !stills?.explicit) {
+    if (route.primary !== 'C') route.secondary.unshift(route.primary);
+    route.primary = 'C'; route.why.unshift(`匹配三维程序动画：${motion3d.label}；Three.js + Remotion 按帧渲染，不依赖视频模型。`);
+  }
+  const motion = route.primary==='C'?motion3d:null;
+  if(motion)aspect=motion.spec.aspect;
   route.secondary = [...new Set(route.secondary)].filter((r) => r !== route.primary);
   const prompts = pickPrompts(data, c, topic, { ...opts });
   const templates = pickTemplates(data, c, { ...opts, aspect });
   const styles = pickStyles(data, c, topic, opts);
   const external = rankExternal(data, c, route, opts);
   const sg = opts.slug || slug(topic);
-  const ctx = { slug: sg, aspect, c, styles, budget: opts.budget, videogenMode: route.videogenMode, media: opts.media, style: opts.style, character: opts.character, hasRefs: opts.assets.includes('character') || opts.assets.includes('product') };
+  const ctx = { slug: sg, aspect, c, styles, motion3d:motion, budget: opts.budget, videogenMode: route.videogenMode, media: opts.media, style: opts.style, character: opts.character, hasRefs: opts.assets.includes('character') || opts.assets.includes('product') };
   const steps = [];
   steps.push({ title: '确认需求（intake）', cmds: [`node router/cli.mjs intake`], note: '题材、媒介、方向、时长、画幅、预算、角色素材、配音逐项确认；不确定就用本方案的默认值' });
   const shown = [route.primary, ...route.secondary.filter((x) => x !== 'D' && x !== 'S').slice(0, 1)];
@@ -387,14 +399,16 @@ export function recommend(data, topic, opts = {}) {
   }
   if ([route.primary, ...route.secondary].includes('C') && !['math', 'repo-promo', 'product', 'vlog'].includes(c.scenario.id)) compliance.push('Remotion：个人与 ≤3 人公司免费，更大的营利公司需购买 Company License');
   const warnings = [];
+  if(motion){warnings.push(...motion.limits);compliance.push(motion.license_note);}
   if (opts.include_stale) warnings.push(`已包含 ${data.registry.freshness?.cutoff || '2026-01-01'} 之后不再更新（或已归档）的项目，可能无人维护`);
   if (c.scenario === GENERIC) warnings.push('没有识别出明确题材，按「通用剧情短片」处理；可用 --scenario 指定（见 node router/cli.mjs scenarios）');
   if (route.primary === 'B' && prompts.items.length && prompts.items.every((p) => p.language !== 'zh')) warnings.push('该类目暂无中文提示词，推荐的是英文原文，可让 AI 翻译后再改写');
   return {
     topic, generated_by: 'router/cli.mjs recommend',
-    inputs: { medium: c.medium, direction: c.direction, duration_s: +opts.duration || c.scenario.duration, aspect, budget: opts.budget, budget_zh: BUDGETS[opts.budget], assets: opts.assets, voice: opts.voice || 'Kokoro 本地 TTS（默认）', commercial: !!opts.commercial },
+    inputs: { medium: c.medium, direction: c.direction, duration_s: motion?.spec.duration_s || +opts.duration || c.scenario.duration, aspect, budget: opts.budget, budget_zh: BUDGETS[opts.budget], assets: opts.assets, voice: opts.voice || (motion?'静音 3D 镜头（配音后期独立处理）':'Kokoro 本地 TTS（默认）'), commercial: !!opts.commercial },
     scenario: { id: c.scenario.id, name: c.scenario.name, matched: c.matched, modifiers: c.modifiers.map((m) => ({ id: m.id, note: m.note })) },
     ...(stills ? { stills } : {}),
+    ...(motion ? { motion3d:motion } : {}),
     route: { primary: route.primary, primary_name: ROUTES[route.primary].name, secondary: route.secondary.map((r) => ({ id: r, name: ROUTES[r].name })), videogen_mode: route.videogenMode, why: route.why },
     script_skeleton: skeletonFor(c.scenario), tips: c.scenario.tips,
     prompts, templates, style_presets: styles, external, steps, compliance, warnings,

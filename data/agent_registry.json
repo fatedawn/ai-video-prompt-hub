@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checked_at": "2026-12-28",
-  "note": "Sources are verified snapshots/metadata, not installed integrations or render-tested capabilities. Full-text rights and outputs are independently scoped. Default selection is read-only.",
+  "note": "Sources are verified snapshots/metadata, not installed integrations or render-tested capabilities. Full-text rights and outputs are independently scoped. Default selection is read-only. verified-dependency = verified public upstream HEAD and locked npm dependency; not imported prompt text.",
   "sources": [
     {
       "repo": "YouMind-OpenLab/awesome-seedance-2-prompts",
@@ -596,6 +596,126 @@
       "integration": "reference only — not installed or executed",
       "import_counts": {},
       "source_candidate_count": 0
+    },
+    {
+      "repo": "mrdoob/three.js",
+      "canonical_repo": "mrdoob/three.js",
+      "pinned": "9f75186752b0f456519e854f49f326e368bfa956",
+      "head": "9f75186752b0f456519e854f49f326e368bfa956",
+      "availability": "verified-dependency",
+      "kind": "render-engine",
+      "url": "https://github.com/mrdoob/three.js",
+      "import_counts": {},
+      "adapter": "motion3d",
+      "models": [],
+      "tags": [
+        "three.js",
+        "threejs",
+        "三维动画",
+        "3d动画",
+        "webgl",
+        "星球",
+        "轨道",
+        "3d产品",
+        "产品旋转"
+      ],
+      "description": "Three.js 真三维场景图、WebGL 材质、摄影机和粒子",
+      "license": "MIT",
+      "npm_package": "three",
+      "npm_version": "0.183.2",
+      "verified_at": "2026-12-28",
+      "pushed_at": "2026-12-27T10:50:03Z",
+      "head_date": null
+    },
+    {
+      "repo": "pmndrs/react-three-fiber",
+      "canonical_repo": "pmndrs/react-three-fiber",
+      "pinned": "d23a8b4b6415ba8df3516a37d379c076c5343e28",
+      "head": "d23a8b4b6415ba8df3516a37d379c076c5343e28",
+      "availability": "verified-dependency",
+      "kind": "render-engine",
+      "url": "https://github.com/pmndrs/react-three-fiber",
+      "import_counts": {},
+      "adapter": "motion3d",
+      "models": [],
+      "tags": [
+        "three.js",
+        "threejs",
+        "三维动画",
+        "3d动画",
+        "webgl",
+        "星球",
+        "轨道",
+        "3d产品",
+        "产品旋转"
+      ],
+      "description": "React 声明式 Three.js 场景组件",
+      "license": "MIT",
+      "npm_package": "@react-three/fiber",
+      "npm_version": "9.6.0",
+      "verified_at": "2026-12-28",
+      "pushed_at": "2026-12-08T15:33:10Z",
+      "head_date": null
+    },
+    {
+      "repo": "pmndrs/drei",
+      "canonical_repo": "pmndrs/drei",
+      "pinned": "cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823",
+      "head": "cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823",
+      "availability": "verified-dependency",
+      "kind": "render-engine",
+      "url": "https://github.com/pmndrs/drei",
+      "import_counts": {},
+      "adapter": "motion3d",
+      "models": [],
+      "tags": [
+        "three.js",
+        "threejs",
+        "三维动画",
+        "3d动画",
+        "webgl",
+        "星球",
+        "轨道",
+        "3d产品",
+        "产品旋转"
+      ],
+      "description": "R3F 摄影机、模型和渲染辅助组件",
+      "license": "MIT",
+      "npm_package": "@react-three/drei",
+      "npm_version": "10.7.7",
+      "verified_at": "2026-12-28",
+      "pushed_at": "2026-12-08T21:55:03Z",
+      "head_date": null
+    },
+    {
+      "repo": "remotion-dev/remotion",
+      "canonical_repo": "remotion-dev/remotion",
+      "pinned": "0af97f6829df0c7291a9381e55fc94fee4737ad1",
+      "head": "0af97f6829df0c7291a9381e55fc94fee4737ad1",
+      "availability": "verified-dependency",
+      "kind": "render-engine",
+      "url": "https://github.com/remotion-dev/remotion",
+      "import_counts": {},
+      "adapter": "motion3d",
+      "models": [],
+      "tags": [
+        "three.js",
+        "threejs",
+        "三维动画",
+        "3d动画",
+        "webgl",
+        "星球",
+        "轨道",
+        "3d产品",
+        "产品旋转"
+      ],
+      "description": "Remotion 官方 ThreeCanvas 逐帧渲染和 MP4 输出",
+      "license": "Remotion-License",
+      "npm_package": "@remotion/three",
+      "npm_version": "4.0.551",
+      "verified_at": "2026-12-28",
+      "pushed_at": "2026-12-27T09:36:55Z",
+      "head_date": null
     }
   ],
   "styles": [
@@ -974,6 +1094,31 @@
         "MiniMax H3",
         "Veo"
       ]
+    },
+    {
+      "id": "three-dimensional-code",
+      "label": "真实三维程序动画",
+      "aliases": [
+        "three.js",
+        "threejs",
+        "三维动画",
+        "3d动画",
+        "真实3d",
+        "三维展示",
+        "3d产品",
+        "产品旋转",
+        "星球轨道",
+        "webgl"
+      ],
+      "medium": [
+        "其他",
+        "漫剧",
+        "真人"
+      ],
+      "routes": [
+        "C"
+      ],
+      "model_families": []
     }
   ]
 }

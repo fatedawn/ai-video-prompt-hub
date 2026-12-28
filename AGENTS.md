@@ -68,3 +68,7 @@ python3 scripts/build_index.py --check                     # 提示词索引一�
 ## Agent 自主选型（MCP 0.3）
 
 如果已配置本仓库的只读 MCP，优先使用 `select_agent_video_plan`：传入 `content` 或已知 `prompt_id`，按内容发现路线、多个风格候选、模型族参考、提示词 ID、模板和来源。可用 `preferred_style` 自由描述/覆盖注册风格，`preferred_model` 指定模型偏好；`choose_video_style` 可单独比较风格，`list_agent_registry` 可按模型/主题发现已登记的来源和 Agent skill。`search_video_prompts` 支持相关度、来源、媒介、题材、画风、画幅、模式、时长和访问等级筛选。仅链接条目不返回正文，外部项目不自动安装；模型族候选不意味着已验证 API 可用或授权生成。未配置 MCP 时继续使用 router CLI。预算未知默认 free-cpu，任何真实生成/付费调用前确认具体预算、模型、素材权利和用户明确授权。
+
+### 真实三维程序动画
+
+优先识别明确的 Three.js、三维产品旋转、轨道/空间粒子等需求。调用只读 MCP `list_motion3d_templates` / `get_motion3d_plan` 或 `select_agent_video_plan`；返回的 `motion3d.spec` 是已验证 JSON 参数，不是任意用户代码。保存 spec，必要时安装 `motion3d/` 的锁定依赖，用户授权渲染时运行 CLI；请检查真实 MP4、运动帧、许可和素材，不要将计划或截图当作渲染完成。详见 `motion3d/README.md`。

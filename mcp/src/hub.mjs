@@ -12,6 +12,9 @@ import { buildStoryboard, indexOf } from '../../stills2video/lib/storyboard.mjs'
 import { findRecipe, loadRecipes } from '../../stills2video/lib/recipes.mjs';
 import { resolveShot } from '../../stills2video/lib/plan.mjs';
 import { tierOf, TIERS, selectBackend } from '../../stills2video/lib/hardware.mjs';
+import {listMotion3d,selectMotion3d} from '../../motion3d/plan.mjs';
+export function motion3dTemplates(){return listMotion3d();}
+export function motion3dPlan(a){return selectMotion3d(a.content||'',a)||{read_only:true,matched:false,note:'无匹配 3D 模板；可指定 template 或选择其他路线。'};}
 import { rankPromptRecords, readAgentRegistry, listRegistry, styleChoices } from './discovery.mjs';
 
 let version = 'unknown';
@@ -108,18 +111,18 @@ export function agentVideoPlan(args={}) {
   const medium=args.medium||p?.medium;
   // Existing router owns production constraints and remains read-only. Models are references, not capability/price verification.
   const plan=pipeline({...args,topic,medium,style:args.preferred_style||args.style,budget:args.budget||'free-cpu'});
-  const styles=chooseStyle({...args,content:topic,medium,route:plan.route.primary});
+  const styles=chooseStyle({...args,content:plan.motion3d&&!args.preferred_style?`${topic} Three.js 三维动画 WebGL`:topic,medium,route:plan.route.primary});
   const registry=readAgentRegistry(ROOT);const preferred=args.preferred_model||p?.model;
   const models=[...new Set(styles.choices.flatMap(s=>s.model_families))];
   const lower=topic.normalize('NFKC').toLowerCase();
-  const matchingSources=registry.sources.filter(s=>s.availability==='pulled').map(s=>{
+  const matchingSources=registry.sources.filter(s=>['pulled','verified-dependency'].includes(s.availability)).map(s=>{
     const modelHits=(s.models||[]).filter(m=>preferred?m.toLowerCase().includes(preferred.toLowerCase())||preferred.toLowerCase().includes(m.toLowerCase()):models.some(x=>m.toLowerCase().includes(x.toLowerCase())));
     const tagHits=(s.tags||[]).filter(t=>t.length>1&&(lower.includes(t.toLowerCase())||styles.choices.some(c=>c.aliases.some(a=>a.toLowerCase()===t.toLowerCase()))));
     const score=modelHits.length*3+tagHits.length*5+(s.kind==='agent-skill'&&tagHits.length?2:0);
     return {...s,match_score:score,matched_models:modelHits,matched_tags:tagHits};
   }).filter(s=>s.match_score>0).sort((a,b)=>b.match_score-a.match_score||a.repo.localeCompare(b.repo)).slice(0,8);
   const refs=searchPrompts({query:topic,medium,model:args.preferred_model,limit:Math.max(1,Math.min(10,args.limit||5)),include_link_only:!!args.include_link_only});
-  return {read_only:true,topic,source_prompt_id:p?.id||null,route:plan.route,inputs:plan.inputs,styles,model_candidates:args.budget==='free-cpu'||!args.budget?[]:preferred?[preferred,...models.filter(m=>m!==preferred)]:models,model_note:'参考候选，不表示 API 可用、价格已验证或已获生成授权。free-cpu 不推荐付费生成模型；可通过明确预算改选。',prompt_matches:refs,router_prompt_matches:plan.prompts,templates:plan.templates,source_candidates:matchingSources,steps:plan.steps,warnings:[...plan.warnings,...(!args.budget?['未指定预算，采用 free-cpu 保守方案']:[])],compliance:plan.compliance};
+  return {read_only:true,topic,source_prompt_id:p?.id||null,route:plan.route,inputs:plan.inputs,styles,...(plan.motion3d?{motion3d:plan.motion3d}:{}),model_candidates:plan.motion3d||args.budget==='free-cpu'||!args.budget?[]:preferred?[preferred,...models.filter(m=>m!==preferred)]:models,model_note:plan.motion3d?'三维模板本地代码渲染，不需要生成模型；仍需 WebGL 与许可核验。':'参考候选，不表示 API 可用、价格已验证或已获生成授权。free-cpu 不推荐付费生成模型；可通过明确预算改选。',prompt_matches:refs,router_prompt_matches:plan.prompts,templates:plan.templates,source_candidates:matchingSources,steps:plan.steps,warnings:[...plan.warnings,...(!args.budget?['未指定预算，采用 free-cpu 保守方案']:[])],compliance:plan.compliance};
 }
 
 export function templates() {
@@ -171,7 +174,7 @@ export function projects(q) {
 const MODE_INFO = {
   A: { no: '①', best_for: ['知识口播', '仓库推荐（天机风）', '绘本', '诗词', '拆书', '治愈小故事'], not_for: ['写实真人画面', '大场面特效'], cost: 'free-cpu', entry: 'node animator/src/cli.mjs make 台词.txt --out out.mp4' },
   B: { no: '②', best_for: ['漫剧', '真人短剧', '产品带货', 'vlog 空镜', 'MV'], not_for: ['需要精确文字/公式的讲解'], cost: 'api-key | gpu | web-manual', entry: 'node videogen/cli.mjs plan 分镜.md --out shots.json' },
-  C: { no: '③', best_for: ['数据可视化', '连续几何 / 函数动画（Manim）', '高度定制动效', '花字字幕包装'], not_for: ['不想写代码的用户'], cost: 'free-cpu（Remotion 大公司需授权）', entry: '按 recommend 给出的 Remotion / HyperFrames / Manim 命令' },
+  C: { no: '③', best_for: ['数据可视化', '连续几何 / 函数动画（Manim）', '高度定制动效', 'Three.js 真实三维场景', '花字字幕包装'], not_for: ['不想写代码的用户'], cost: 'free-cpu（Remotion 大公司需授权）', entry: 'get_motion3d_plan / node motion3d/cli.mjs render；或按 recommend 给出的 Remotion / HyperFrames / Manim 命令' },
   D: { no: '④', best_for: ['本仓库没有覆盖的能力：数字人、剪辑切条、专业平台'], not_for: ['未核验许可证就商用'], cost: '视项目而定', entry: 'search_projects / get_project 查 how_to_use' },
   S: { no: '⑤', best_for: ['只有图片（ChatGPT 出图）', '没有视频订阅', '氛围短片 / 空镜'], not_for: ['角色要做复杂表演'], cost: 'free-cpu（可选本地 GPU / 云 key）', entry: 'node stills2video/cli.mjs make --images stills --script 台词.txt --out final.mp4' },
   P: { no: '⑥', best_for: ['科普', '课件 / 微课', '知识讲解', '公式 / 数理推导', 'PPT 转视频', '论文讲解'], not_for: ['剧情表演', '真人画面', '连续运镜'], cost: 'free-cpu（无 API key）', entry: 'node slides2video/cli.mjs make deck.md --images stills --out final.mp4' },

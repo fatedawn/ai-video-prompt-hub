@@ -36,6 +36,9 @@ export function factory() {
   tool('list_modes', '列出六种制作模式（①手绘 animator ②视频生成 videogen ③代码动效 ④外部项目 ⑤静图成片 stills2video ⑥PPT 式科普 slides2video）：各自最适合的题材、不适合什么、成本、入口命令、默认用于哪些场景。用来按题材选模式。',
     z.object({}), () => hub.listModes());
 
+  tool('list_motion3d_templates','列出真实 Three.js 程序动画模板与依赖许可。只读。',z.object({}),()=>hub.motion3dTemplates());
+  tool('get_motion3d_plan','内容/模板 → 三维可执行参数 spec 与本地 CLI；不渲染、不联网、不执行用户代码。',z.object({content:z.string().max(12000).optional(),template:z.enum(['orbital-core','product-reveal']).optional(),preferred_style:z.string().optional(),duration_s:z.number().min(2).max(30).optional(),aspect:z.enum(['9:16','16:9','1:1']).optional()}),a=>hub.motion3dPlan(a));
+
   tool('get_slides_plan', '路线⑥ PPT 式科普的只读方案：给 deck_md 就解析 + 估算时间轴 + 静态检查（语速、要点数、长时间静止、at 引用）+ 每页出图提示词；只给 topic 就按科普脚本方法起一份 deck.md 骨架。不渲染、不调用 TTS 或任何生成接口。',
     z.object({
       topic: z.string().optional(),

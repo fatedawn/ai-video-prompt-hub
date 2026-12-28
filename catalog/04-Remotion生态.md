@@ -1,6 +1,6 @@
 <!-- 本文件由 `node router/cli.mjs build-catalog` 从 catalog/registry.json 生成，请改 registry.json 后重新生成 -->
 
-# Remotion 生态（25 个活跃 · 2 个历史）
+# Remotion 生态（27 个活跃 · 2 个历史）
 
 Remotion（用 React 写视频）及其官方 skills、模板、字幕组件，和基于它的中文口播/科普/数据视频 skill。⚠️ Remotion 本体为 Remotion License：个人和 ≤3 人公司免费。
 
@@ -8,8 +8,10 @@ Remotion（用 React 写视频）及其官方 skills、模板、字幕组件，�
 
 | 项目 | ★ | 最近推送 | 许可 | 简介 | 最适合（题材） | 强项 | 我们吸收了什么 | 怎么用 | 路线 | 成本 | 中文 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| [remotion-dev/remotion](https://github.com/remotion-dev/remotion) | 62600 | 2026-10-08 | Remotion-License 有条件<br><sub>Remotion License：个人、非营利、≤3 人营利公司免费；更大的公司需购买 Company License</sub> | 用 React 写视频的框架，确定性渲染，生态最大 | 数据视频；批量模板化短视频 | React 写视频、生态最大；注意 Remotion License 的公司门槛 | — | 路线③ 代码动效：路线 C 的底座；个人/≤3 人公司免费，更大营利公司需买 Company License | C-code-motion | 免费CPU | 英文 |
+| [remotion-dev/remotion](https://github.com/remotion-dev/remotion) | 81972 | 2026-12-27 | Remotion-License 有条件<br><sub>Remotion License：个人、非营利、≤3 人营利公司免费；更大的公司需购买 Company License</sub> | 用 React 写视频的框架，确定性渲染，生态最大 | 数据视频；批量模板化短视频 | React 写视频、生态最大；注意 Remotion License 的公司门槛 | **作为依赖调用**：官方 @remotion/three（许可单独核验）（motion3d/package.json） | 路线③ 代码动效：路线 C 的底座；个人/≤3 人公司免费，更大营利公司需买 Company License；node motion3d/cli.mjs render | C-code-motion | 免费CPU | 英文 |
+| [pmndrs/react-three-fiber](https://github.com/pmndrs/react-three-fiber) | 34727 | 2026-12-08 | MIT<br><sub>MIT；依赖及素材仍分别核验</sub> | React 声明式 Three.js 场景组件 | 可复用三维 React 场景 | React 声明式 Three.js 场景组件 | **作为依赖调用**：@react-three/fiber@9.6.0（motion3d/package.json） | 路线③：node motion3d/cli.mjs list / plan / render；WebGL 需要 Chromium 支持。 | C-code-motion | 免费CPU/GPU | 英文 |
 | [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | 10922 | 2026-10-05 | Apache-2.0 | 电影感产品宣传片 skill：150+ 镜头配方卡、200+ 动效预览、可直接用的 Remotion 模板 | 电影感产品宣传片 | 镜头配方卡 + 动效预览 + Remotion 模板 | — | 路线③ 代码动效：产品带货/项目推荐的 Remotion 镜头库（Apache-2.0） | C-code-motion | 免费CPU/Agent额度 | 中英 |
+| [pmndrs/drei](https://github.com/pmndrs/drei) | 10370 | 2026-12-08 | MIT<br><sub>MIT；依赖及素材仍分别核验</sub> | R3F 摄影机、模型和渲染辅助组件 | 可复用摄影机和三维图形 | R3F 摄影机、模型和渲染辅助组件 | **作为依赖调用**：@react-three/drei@10.7.7（motion3d/package.json） | 路线③：node motion3d/cli.mjs list / plan / render；WebGL 需要 Chromium 支持。 | C-code-motion | 免费CPU/GPU | 英文 |
 | [remotion-dev/skills](https://github.com/remotion-dev/skills) | 4925 | 2026-10-07 | NONE ⚠️无许可证<br><sub>仓库未附 LICENSE 文件（默认保留所有权利）；官方用法是 npx skills add 安装，不要复制进本仓库</sub> | Remotion 官方 Agent Skills（remotion-best-practices 等），供 Claude Code/Codex/Cursor 写 Remotion 工程 | 让 Agent 写 Remotion | 官方维护的 Remotion 最佳实践 skill | — | 路线③ 代码动效：agent 写 Remotion 前先装；仓库未附 LICENSE 文件 | C-code-motion | 免费CPU/Agent额度 | 英文 |
 | [Vincentwei1021/anything2explainer](https://github.com/Vincentwei1021/anything2explainer) | 2351 | 2026-09-18 | PolyForm-Noncommercial-1.0.0 ⚠️非商用<br><sub>PolyForm Noncommercial 1.0.0：非商用免费，商用需作者授权（成片归创作者）</sub> | 主题→研究→旁白→配音→逐镜 Remotion 组件（多 agent 并行）→QC 的黑底解说片 | 英文主题解说片 | 多 agent 并行出镜头组件，黑底解说风格统一（非商用许可） | — | 路线③ 代码动效：全自动解说流水线参考；PolyForm Noncommercial | C-code-motion | 免费CPU/Agent额度 | 英文 |
 | [digitalsamba/claude-code-video-toolkit](https://github.com/digitalsamba/claude-code-video-toolkit) | 2184 | 2026-10-05 | MIT | Claude Code 视频制作工作区：脚本、配音、音乐、画面、渲染全流程的 skills/命令/模板 | 知识科普 / 口播讲解；产品发布片；产品带货 / 种草 | Claude Code 视频制作工作区：脚本、配音、音乐、画面、渲染全流程的 skills/命令/模板（需要 API key） | — | 路线③ 代码动效：英文综合工具箱，可参考其目录结构与成本估算 | C-code-motion B-videogen | API key/Agent额度 | 英文 |

@@ -18,3 +18,15 @@ test('real stdio registration, source lookup, style choice and integrated planni
     const record=await call('get_video_prompt',{id:hits.hits[0].id});assert.equal(record.prompt,null);assert.ok(record.read_at);
   }finally{await client.close();}
 });
+
+test('real 3D MCP planning and auto router: read-only, no AI provider',async()=>{
+ const client=new Client({name:'avph-three-test',version:'0'});
+ await client.connect(new StdioClientTransport({command:'node',args:['src/server.mjs'],cwd:new URL('..',import.meta.url).pathname}));
+ try{
+  const call=async(name,args)=>JSON.parse((await client.callTool({name,arguments:args})).content[0].text);
+  const list=await call('list_motion3d_templates',{});assert.equal(list.templates.length,2);
+  const plan=await call('get_motion3d_plan',{content:'Three.js 星球轨道运动',duration_s:6});assert.equal(plan.template,'orbital-core');assert.equal(plan.spec.duration_s,6);assert.equal(plan.read_only,true);
+  const auto=await call('select_agent_video_plan',{content:'三维产品旋转 3d产品',budget:'free-cpu',duration_s:8});assert.equal(auto.route.primary,'C');assert.equal(auto.motion3d.template,'product-reveal');assert.deepEqual(auto.model_candidates,[]);
+  const source=await call('list_agent_registry',{query:'three.js'});assert.ok(source.sources.some(s=>s.repo==='mrdoob/three.js'));
+ }finally{await client.close();}
+});

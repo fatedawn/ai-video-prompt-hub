@@ -3121,8 +3121,8 @@
       "category": "remotion",
       "kind": "engine",
       "intro_zh": "用 React 写视频的框架，确定性渲染，生态最大",
-      "stars": 62600,
-      "pushed": "2026-10-08",
+      "stars": 81972,
+      "pushed": "2026-12-27",
       "archived": false,
       "license": "Remotion-License",
       "license_class": "source-available",
@@ -3155,8 +3155,8 @@
         "talking-head"
       ],
       "deps": "Node、React、Chromium",
-      "plugs_into": "路线 C 的底座；个人/≤3 人公司免费，更大营利公司需买 Company License",
-      "verified_at": "2026-10-09",
+      "plugs_into": "路线 C 的底座；个人/≤3 人公司免费，更大营利公司需买 Company License；motion3d/ 使用官方 @remotion/three",
+      "verified_at": "2026-12-28",
       "license_source": "LICENSE.md",
       "active_2026": true,
       "status": "active",
@@ -3166,11 +3166,11 @@
       ],
       "strengths": "React 写视频、生态最大；注意 Remotion License 的公司门槛",
       "absorbed": {
-        "type": "none",
-        "what": "没有拿代码或思路；作为外部项目推荐",
-        "where": ""
+        "type": "dependency",
+        "what": "官方 @remotion/three（许可单独核验）",
+        "where": "motion3d/package.json"
       },
-      "how_to_use": "路线③ 代码动效：路线 C 的底座；个人/≤3 人公司免费，更大营利公司需买 Company License",
+      "how_to_use": "路线③ 代码动效：路线 C 的底座；个人/≤3 人公司免费，更大营利公司需买 Company License；node motion3d/cli.mjs render",
       "use_map": "hand"
     },
     {
@@ -17529,6 +17529,177 @@
       "source_head": "d40be833b743180d4ac9cf07e0e7163073ca63cd",
       "commercial_block": false,
       "id": "agent-geekjourneyx-awesome-ai-video-prompts"
+    },
+    {
+      "id": "threejs",
+      "repo": "mrdoob/three.js",
+      "url": "https://github.com/mrdoob/three.js",
+      "category": "engine",
+      "kind": "engine",
+      "intro_zh": "Three.js 真三维场景图、WebGL 材质、摄影机和粒子",
+      "stars": 123098,
+      "pushed": "2026-12-27",
+      "archived": false,
+      "license": "MIT",
+      "license_class": "permissive",
+      "license_note": "MIT；依赖及素材仍分别核验",
+      "routes": [
+        "C-code-motion"
+      ],
+      "styles": [
+        "motion-graphics",
+        "3d",
+        "three.js"
+      ],
+      "input": [
+        "script"
+      ],
+      "output": [
+        "scene"
+      ],
+      "cost": [
+        "free-cpu",
+        "gpu"
+      ],
+      "zh": "en",
+      "maturity": "stable",
+      "use_for": [
+        "product",
+        "science",
+        "explainer",
+        "launch"
+      ],
+      "deps": "Node、Three.js、React、WebGL（GPU 或软件渲染）",
+      "plugs_into": "motion3d/；通过 @remotion/three 导出 MP4",
+      "verified_at": "2026-12-28",
+      "license_source": "LICENSE",
+      "active_2026": true,
+      "status": "active",
+      "best_for": [
+        "三维模型、光影、轨道动画"
+      ],
+      "strengths": "Three.js 真三维场景图、WebGL 材质、摄影机和粒子",
+      "absorbed": {
+        "type": "dependency",
+        "what": "three@0.183.2",
+        "where": "motion3d/package.json"
+      },
+      "how_to_use": "路线③：node motion3d/cli.mjs list / plan / render；WebGL 需要 Chromium 支持。",
+      "use_map": "code"
+    },
+    {
+      "id": "react-three-fiber",
+      "repo": "pmndrs/react-three-fiber",
+      "url": "https://github.com/pmndrs/react-three-fiber",
+      "category": "remotion",
+      "kind": "library",
+      "intro_zh": "React 声明式 Three.js 场景组件",
+      "stars": 34727,
+      "pushed": "2026-12-08",
+      "archived": false,
+      "license": "MIT",
+      "license_class": "permissive",
+      "license_note": "MIT；依赖及素材仍分别核验",
+      "routes": [
+        "C-code-motion"
+      ],
+      "styles": [
+        "motion-graphics",
+        "3d",
+        "three.js"
+      ],
+      "input": [
+        "script"
+      ],
+      "output": [
+        "scene"
+      ],
+      "cost": [
+        "free-cpu",
+        "gpu"
+      ],
+      "zh": "en",
+      "maturity": "stable",
+      "use_for": [
+        "product",
+        "science",
+        "explainer",
+        "launch"
+      ],
+      "deps": "Node、Three.js、React、WebGL（GPU 或软件渲染）",
+      "plugs_into": "motion3d/；通过 @remotion/three 导出 MP4",
+      "verified_at": "2026-12-28",
+      "license_source": "LICENSE",
+      "active_2026": true,
+      "status": "active",
+      "best_for": [
+        "可复用三维 React 场景"
+      ],
+      "strengths": "React 声明式 Three.js 场景组件",
+      "absorbed": {
+        "type": "dependency",
+        "what": "@react-three/fiber@9.6.0",
+        "where": "motion3d/package.json"
+      },
+      "how_to_use": "路线③：node motion3d/cli.mjs list / plan / render；WebGL 需要 Chromium 支持。",
+      "use_map": "code"
+    },
+    {
+      "id": "react-three-drei",
+      "repo": "pmndrs/drei",
+      "url": "https://github.com/pmndrs/drei",
+      "category": "remotion",
+      "kind": "library",
+      "intro_zh": "R3F 摄影机、模型和渲染辅助组件",
+      "stars": 10370,
+      "pushed": "2026-12-08",
+      "archived": false,
+      "license": "MIT",
+      "license_class": "permissive",
+      "license_note": "MIT；依赖及素材仍分别核验",
+      "routes": [
+        "C-code-motion"
+      ],
+      "styles": [
+        "motion-graphics",
+        "3d",
+        "three.js"
+      ],
+      "input": [
+        "script"
+      ],
+      "output": [
+        "scene"
+      ],
+      "cost": [
+        "free-cpu",
+        "gpu"
+      ],
+      "zh": "en",
+      "maturity": "stable",
+      "use_for": [
+        "product",
+        "science",
+        "explainer",
+        "launch"
+      ],
+      "deps": "Node、Three.js、React、WebGL（GPU 或软件渲染）",
+      "plugs_into": "motion3d/；通过 @remotion/three 导出 MP4",
+      "verified_at": "2026-12-28",
+      "license_source": "LICENSE",
+      "active_2026": true,
+      "status": "active",
+      "best_for": [
+        "可复用摄影机和三维图形"
+      ],
+      "strengths": "R3F 摄影机、模型和渲染辅助组件",
+      "absorbed": {
+        "type": "dependency",
+        "what": "@react-three/drei@10.7.7",
+        "where": "motion3d/package.json"
+      },
+      "how_to_use": "路线③：node motion3d/cli.mjs list / plan / render；WebGL 需要 Chromium 支持。",
+      "use_map": "code"
     }
   ],
   "freshness": {
@@ -17536,7 +17707,7 @@
     "rule_zh": "最后一次推送在截止日（含）之后、且未归档 = active；否则 stale。stale 条目仍列出（分类页折叠在「历史/不再推荐」），router 推荐与 MCP 检索默认排除，传 include_stale 才返回。",
     "rule_en": "active = last push on/after the cutoff and not archived; otherwise stale. Stale entries stay listed but are excluded from router recommendations and MCP search unless include_stale is set.",
     "counts": {
-      "active": 279,
+      "active": 293,
       "stale": 43
     }
   },
